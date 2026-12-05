@@ -1,0 +1,1597 @@
+<!DOCTYPE html>
+<html lang="ja" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>電気電子工学アトラス — 動く回路と波形で学ぶ電磁気・回路・半導体・デジタル・制御</title>
+  <meta
+    name="description"
+    content="電気電子工学の全体像を直感と数式の両方から学べる無料Web学習サイト。電磁気学・直流/交流回路・RLC共振・半導体・オペアンプ・デジタル論理・フーリエ変換・PID制御を7種の動くシミュレーター、抵抗カラーコード計算機、演習クイズ、用語辞書で体系的にマスター。"
+  />
+  <meta property="og:title" content="電気電子工学アトラス — Electrical & Electronic Engineering Atlas" />
+  <meta
+    property="og:description"
+    content="動くオシロスコープ・電界・RLC共振・整流回路・論理ゲート・フーリエ・PID制御シミュレーターで電気電子工学を体感学習。"
+  />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://pg-darksan.github.io/electrical-engineering/" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Noto+Sans+JP:wght@400;500;600;700&family=Shippori+Mincho:wght@600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body id="top">
+  <a class="skip-link" href="#main-content">本文へスキップ</a>
+
+  <!-- Sticky Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="電気電子工学アトラス トップへ">
+        <img class="brand-mark" src="./favicon.svg" width="30" height="30" alt="" />
+        <span>
+          電気電子工学アトラス
+          <span class="brand-sub">Electrical &amp; Electronic Atlas</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="章ナビゲーション">
+        <a class="nav-link" href="#electromagnetism">電磁気</a>
+        <a class="nav-link" href="#dc-circuits">直流</a>
+        <a class="nav-link" href="#ac-circuits">交流・共振</a>
+        <a class="nav-link" href="#semiconductors">半導体</a>
+        <a class="nav-link" href="#digital-logic">デジタル</a>
+        <a class="nav-link" href="#signals-control">信号・制御</a>
+        <a class="nav-link" href="#workbench">ツール</a>
+        <a class="nav-link" href="#quiz-glossary">クイズ・辞書</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="header-counter" href="#visitor-counter" title="サイト来客数カウンターへ移動">
+          <span class="header-counter-label">来客数</span>
+          <span class="header-counter-value" id="header-visitor-count">---</span>
+        </a>
+        <button type="button" class="icon-btn" id="search-open-btn" aria-label="サイト内検索を開く">
+          <span>検索</span>
+          <span class="kbd-hint">⌘K</span>
+        </button>
+        <button type="button" class="icon-btn" id="theme-toggle" aria-label="カラーテーマ切替">
+          <span id="theme-icon" aria-hidden="true">☾</span>
+          <span id="theme-label">ダーク</span>
+        </button>
+        <button
+          type="button"
+          class="icon-btn mobile-menu-btn"
+          id="mobile-menu-btn"
+          aria-expanded="false"
+          aria-controls="mobile-drawer"
+          aria-label="メニューを開閉"
+        >
+          メニュー
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" id="mobile-drawer">
+      <div class="container mobile-drawer-grid">
+        <a class="nav-link" href="#electromagnetism">01. 電磁気学</a>
+        <a class="nav-link" href="#dc-circuits">02. 直流回路・過渡</a>
+        <a class="nav-link" href="#ac-circuits">03. 交流・RLC共振</a>
+        <a class="nav-link" href="#semiconductors">04. 半導体・アナログ</a>
+        <a class="nav-link" href="#digital-logic">05. デジタル論理</a>
+        <a class="nav-link" href="#signals-control">06. 信号処理・PID制御</a>
+        <a class="nav-link" href="#workbench">07. 抵抗・dB・公式集</a>
+        <a class="nav-link" href="#quiz-glossary">08. クイズ・用語辞書</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <p class="hero-eyebrow">ELECTRICAL &amp; ELECTRONIC ENGINEERING ATLAS</p>
+          <h1 class="hero-title">電気電子工学を、動く回路と波形で直感から理解する。</h1>
+          <p class="hero-lead">
+            見えない電子の流れ、電界・磁界、交流インピーダンス、半導体デバイス、デジタル論理、そしてフーリエ解析とPID制御まで。
+            高校物理から大学工学部・電験／技術系資格の土台となる全体像を、ブラウザ上で触って確かめられるインタラクティブな実験室とともに体系化しました。
+          </p>
+          <div class="hero-cta-row">
+            <a class="btn btn-primary" href="#electromagnetism">第1章：電磁気学から学ぶ</a>
+            <a class="btn btn-secondary" href="#ac-circuits">RLC共振ラボを触る</a>
+            <a class="btn btn-secondary" href="#quiz-glossary">理解度クイズ（16問）</a>
+          </div>
+          <div class="hero-metrics">
+            <div>
+              <span class="hero-metric-val">8章</span>
+              <span class="hero-metric-label">体系カリキュラム</span>
+            </div>
+            <div>
+              <span class="hero-metric-val">7種</span>
+              <span class="hero-metric-label">ライブ物理実験室</span>
+            </div>
+            <div>
+              <span class="hero-metric-val">24式</span>
+              <span class="hero-metric-label">必須公式チートシート</span>
+            </div>
+            <div>
+              <span class="hero-metric-val">42語</span>
+              <span class="hero-metric-label">検索付き用語辞書</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hero Interactive Oscilloscope -->
+        <div class="hero-scope-card" aria-label="ライブ交流オシロスコープ">
+          <div class="scope-header">
+            <div class="scope-title">
+              <span class="scope-tag">LIVE SCOPE</span>
+              <span>交流電圧・電流・瞬時電力のリアルタイム波形</span>
+            </div>
+            <button type="button" class="btn btn-secondary btn-xs" id="hero-scope-toggle">一時停止</button>
+          </div>
+          <div class="scope-screen-wrap">
+            <canvas class="scope-canvas" id="hero-scope-canvas" aria-label="交流正弦波オシロスコープ表示"></canvas>
+          </div>
+          <div class="scope-legend">
+            <span class="legend-item"><span class="legend-swatch" style="background:#e68a3e;"></span>電圧 v(t)</span>
+            <span class="legend-item"><span class="legend-swatch" style="background:#2dd4bf;"></span>電流 i(t)</span>
+            <span class="legend-item"><span class="legend-swatch" style="background:#60a5fa;"></span>瞬時電力 p(t)=v·i</span>
+          </div>
+          <div class="scope-controls">
+            <div class="hero-scope-sliders">
+              <div class="control-row">
+                <div class="control-label-line">
+                  <label for="hero-freq-slider">周波数 f</label>
+                  <span class="control-val" id="hero-freq-val">60 Hz</span>
+                </div>
+                <input type="range" id="hero-freq-slider" min="50" max="400" step="10" value="60" />
+              </div>
+              <div class="control-row">
+                <div class="control-label-line">
+                  <label for="hero-phase-slider">位相差 φ</label>
+                  <span class="control-val" id="hero-phase-val">+30° (遅れ電流・L性)</span>
+                </div>
+                <input type="range" id="hero-phase-slider" min="-90" max="90" step="5" value="30" />
+              </div>
+            </div>
+            <div class="hero-readout-strip">
+              <div class="mini-readout">
+                <span class="mini-readout-label">実効電圧 V_rms</span>
+                <span class="mini-readout-val" id="hero-vrms">100 V</span>
+              </div>
+              <div class="mini-readout">
+                <span class="mini-readout-label">実効電流 I_rms</span>
+                <span class="mini-readout-val" id="hero-irms">5.0 A</span>
+              </div>
+              <div class="mini-readout">
+                <span class="mini-readout-label">有効電力 P</span>
+                <span class="mini-readout-val" id="hero-power">433 W</span>
+              </div>
+              <div class="mini-readout">
+                <span class="mini-readout-label">力率 cosφ</span>
+                <span class="mini-readout-val" id="hero-pf">87%</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Curriculum Roadmap Strip -->
+    <section class="roadmap-band" aria-label="学習ロードマップ">
+      <div class="container">
+        <ol class="roadmap-list">
+          <li class="roadmap-item">
+            <a href="#electromagnetism">
+              <span class="roadmap-num">CHAPTER 01</span>
+              <span class="roadmap-title">電磁気学の基礎</span>
+              <span class="roadmap-sub">クーロン・電磁誘導・マクスウェル</span>
+            </a>
+          </li>
+          <li class="roadmap-item">
+            <a href="#dc-circuits">
+              <span class="roadmap-num">CHAPTER 02</span>
+              <span class="roadmap-title">直流回路・過渡現象</span>
+              <span class="roadmap-sub">KCL/KVL・テブナン・RC時定数</span>
+            </a>
+          </li>
+          <li class="roadmap-item">
+            <a href="#ac-circuits">
+              <span class="roadmap-num">CHAPTER 03</span>
+              <span class="roadmap-title">交流・RLC共振</span>
+              <span class="roadmap-sub">複素Z・フェーザ図・ボード線図</span>
+            </a>
+          </li>
+          <li class="roadmap-item">
+            <a href="#semiconductors">
+              <span class="roadmap-num">CHAPTER 04</span>
+              <span class="roadmap-title">半導体・アナログ</span>
+              <span class="roadmap-sub">pn接合・MOSFET・オペアンプ</span>
+            </a>
+          </li>
+          <li class="roadmap-item">
+            <a href="#digital-logic">
+              <span class="roadmap-num">CHAPTER 05</span>
+              <span class="roadmap-title">デジタル論理設計</span>
+              <span class="roadmap-sub">ブール代数・万能NAND・4bit加算</span>
+            </a>
+          </li>
+          <li class="roadmap-item">
+            <a href="#signals-control">
+              <span class="roadmap-num">CHAPTER 06</span>
+              <span class="roadmap-title">信号・制御・電力通信</span>
+              <span class="roadmap-sub">フーリエ・PID・三相交流・シャノン</span>
+            </a>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         CHAPTER 1: Electromagnetism & Foundations
+         ==================================================================== -->
+    <section class="chapter" id="electromagnetism">
+      <div class="container">
+        <header class="chapter-header">
+          <p class="chapter-eyebrow">CHAPTER 01 · ELECTROMAGNETISM &amp; FOUNDATIONS</p>
+          <h2 class="chapter-title">電気の基礎と電磁気学：見えない「場」が力と波を生む</h2>
+          <p class="chapter-intro">
+            電気電子工学のすべての現象は、電荷が周囲の空間に作る「電界 E」と、電流や電荷の運動が作る「磁界 B」に還元されます。
+            電圧を「高さ（ポテンシャル）」、電流を「流量」と対応させつつ、マクスウェル方程式の4本柱で全体像を掴みましょう。
+          </p>
+        </header>
+
+        <div class="concept-grid">
+          <article class="concept-card">
+            <span class="concept-code">01-A · ELECTROSTATICS</span>
+            <h3>電荷・電界 E と電位 V</h3>
+            <p>
+              正電荷からは電気力線が湧き出し、負電荷へ吸い込まれます。電位 V は「+1 C の電荷を運ぶのに必要なエネルギー（電気的な標高）」であり、電界はその急勾配（坂の傾き）です。
+            </p>
+            <div class="formula-pill">F = qE = (q₁q₂)/(4πε₀r²) ,  E = −∇V</div>
+            <p class="intuition-note"><strong>直感：</strong>等電位線は地図の「等高線」、電気力線は水が転がり落ちる「最大傾斜方向」に対応します。</p>
+          </article>
+
+          <article class="concept-card">
+            <span class="concept-code">01-B · CURRENT &amp; POWER</span>
+            <h3>電流・オームの法則・ジュール熱</h3>
+            <p>
+              1秒あたり 1 C の電荷が通過すると 1 A（アンペア）。導体内の自由電子が原子格子と衝突する妨げが抵抗 R であり、失われた電気エネルギーは熱（ジュール熱）に変わります。
+            </p>
+            <div class="formula-pill teal">I = dQ/dt ,  V = RI ,  P = VI = I²R</div>
+            <p class="intuition-note"><strong>実務の鍵：</strong>同じ電流でも抵抗が2倍なら発熱2倍。同じ抵抗でも電流が2倍なら発熱は「4倍」に跳ね上がります。</p>
+          </article>
+
+          <article class="concept-card">
+            <span class="concept-code">01-C · ELECTROMAGNETIC INDUCTION</span>
+            <h3>磁界・ローレンツ力・電磁誘導</h3>
+            <p>
+              電流の周りには右ねじの向きに磁界が生じ（アンペール）、磁界中を動く電流は力を受けます（モーター）。逆にコイル内の磁束を時間変化させると起電力が生まれます（発電機・変圧器）。
+            </p>
+            <div class="formula-pill cobalt">F = q(E + v × B) ,  e = −N (dΦ/dt)</div>
+            <p class="intuition-note"><strong>つながり：</strong>電気→機械運動が「モーター」、機械運動→電気が「発電機」。表裏一体の物理法則です。</p>
+          </article>
+        </div>
+
+        <!-- Maxwell 4 Equations Compact Reference -->
+        <div class="data-table-wrap" style="margin-bottom:28px;">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>マクスウェル方程式（4本柱）</th>
+                <th>数式（微分形）</th>
+                <th>物理的意味</th>
+                <th>代表的な応用技術</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>① 電場のガウスの法則</strong></td>
+                <td class="mono">∇ · D = ρ</td>
+                <td>電荷がある場所から電束が湧き出す（または吸い込まれる）</td>
+                <td>コンデンサ、静電容量タッチパネル</td>
+              </tr>
+              <tr>
+                <td><strong>② 磁場のガウスの法則</strong></td>
+                <td class="mono">∇ · B = 0</td>
+                <td>磁気単極子（N極だけ）は存在せず、磁力線は必ず閉じる</td>
+                <td>磁気回路設計、変圧器の閉磁路鉄心</td>
+              </tr>
+              <tr>
+                <td><strong>③ ファラデーの電磁誘導</strong></td>
+                <td class="mono">∇ × E = −∂B / ∂t</td>
+                <td>時間変化する磁界が、周囲に渦状の電界を生み出す</td>
+                <td>発電機、変圧器、IH調理器、非接触充電</td>
+              </tr>
+              <tr>
+                <td><strong>④ アンペール＝マクスウェル</strong></td>
+                <td class="mono">∇ × H = J + ∂D / ∂t</td>
+                <td>電流だけでなく「変化する電界（変位電流）」も磁界を生む</td>
+                <td>電波・5Gアンテナ・光ファイバー（c = 1/√(ε₀μ₀)）</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Interactive Simulator 1: Electric Field Sandbox -->
+        <div class="lab-panel">
+          <div class="lab-header">
+            <div class="lab-heading-group">
+              <h3>実験室 1：2D 電界・電気力線＆等電位面サンドボックス</h3>
+              <p>Canvas 上の「＋」「−」電荷をドラッグして動かし、電気力線と等電位線の変化をリアルタイム観察できます。</p>
+            </div>
+            <div class="preset-bar">
+              <button type="button" class="preset-btn is-active" data-efield-preset="dipole">電気双極子 (+/−)</button>
+              <button type="button" class="preset-btn" data-efield-preset="repel">同符号反発 (+/+)</button>
+              <button type="button" class="preset-btn" data-efield-preset="capacitor">平行平板コンデンサ</button>
+              <button type="button" class="preset-btn" data-efield-preset="quad">四重極子</button>
+            </div>
+          </div>
+          <div class="lab-body">
+            <div class="lab-split">
+              <div class="canvas-frame">
+                <div class="canvas-toolbar">
+                  <span>電荷をドラッグで移動 ／ 空間をクリック・ホバーで電位プローブ計測</span>
+                  <div style="display:flex; gap:6px;">
+                    <button type="button" class="btn btn-secondary btn-xs" id="efield-add-pos">+ 正電荷追加</button>
+                    <button type="button" class="btn btn-secondary btn-xs" id="efield-add-neg">− 負電荷追加</button>
+                  </div>
+                </div>
+                <canvas id="efield-canvas" style="height:360px; touch-action:none; cursor:crosshair;" aria-label="2次元電界シミュレーター"></canvas>
+                <div class="canvas-caption">
+                  <span class="mono" id="efield-probe-readout">空間にカーソルを合わせると電位 V と電界 |E| を表示します</span>
+                  <span>オレンジ: +電荷(高電位) ／ 青緑: −電荷(低電位)</span>
+                </div>
+              </div>
+
+              <div class="controls-stack">
+                <div class="readout-box">
+                  <span class="readout-label">表示レイヤー設定</span>
+                  <div style="display:flex; flex-direction:column; gap:8px; margin-top:8px; font-size:0.86rem;">
+                    <label style="display:flex; align-items:center; gap:8px; cursor:pointer;">
+                      <input type="checkbox" id="efield-show-lines" checked />
+                      <span>電気力線（電界の流線）を表示</span>
+                    </label>
+                    <label style="display:flex; align-items:center; gap:8px; cursor:pointer;">
+                      <input type="checkbox" id="efield-show-equip" checked />
+                      <span>等電位線＆電位マップを表示</span>
+                    </label>
+                    <label style="display:flex; align-items:center; gap:8px; cursor:pointer;">
+                      <input type="checkbox" id="efield-show-grid" />
+                      <span>電界ベクトル格子を表示</span>
+                    </label>
+                  </div>
+                </div>
+
+                <div class="lab-insight">
+                  <strong>観察ポイント：</strong>
+                  「平行平板コンデンサ」を選ぶと、向かい合う電極の内側では電気力線が<strong>ほぼ平行かつ均一</strong>になり、等電位線と常に<strong>直角（90°）</strong>に交わることが視覚的に確認できます。これが一様電界 E = V/d の正体です。
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         CHAPTER 2: DC Circuits & Transient Response
+         ==================================================================== -->
+    <section class="chapter alt-band" id="dc-circuits">
+      <div class="container">
+        <header class="chapter-header">
+          <p class="chapter-eyebrow">CHAPTER 02 · DC CIRCUITS &amp; TRANSIENT ANALYSIS</p>
+          <h2 class="chapter-title">直流回路と過渡現象：キルヒホッフ・等価回路・時定数 τ</h2>
+          <p class="chapter-intro">
+            どれほど巨大な電子回路でも、抵抗 R・コンデンサ C・コイル L の3大受動素子とキルヒホッフの法則 (KCL / KVL) で厳密に解くことができます。
+            スイッチを入れた瞬間に起きる「過渡現象」まで動かしながら理解しましょう。
+          </p>
+        </header>
+
+        <div class="concept-grid concept-grid-4">
+          <article class="concept-card">
+            <span class="concept-code">02-A · KCL &amp; KVL</span>
+            <h3>キルヒホッフの2法則</h3>
+            <p>
+              分岐点に流れ込む電流の和＝流れ出る電流の和（KCL）。閉じたループを一周すると起電力と電圧降下の和はゼロ（KVL）。
+            </p>
+            <div class="formula-pill">ΣI_in = ΣI_out , ΣV = 0</div>
+          </article>
+
+          <article class="concept-card">
+            <span class="concept-code">02-B · DIVIDER</span>
+            <h3>直並列・分圧・分流</h3>
+            <p>
+              直列は電流が共通で電圧が抵抗比に分配され、並列は電圧が共通で電流が抵抗の逆比（流れやすさ）に分配されます。
+            </p>
+            <div class="formula-pill teal">R_s = R₁+R₂ , R_p = R₁R₂/(R₁+R₂)</div>
+          </article>
+
+          <article class="concept-card">
+            <span class="concept-code">02-C · THEVENIN</span>
+            <h3>テブナンの等価回路</h3>
+            <p>
+              複雑な線形回路網でも、ある2端子から見れば「開放電圧 V_th」と「合成内部抵抗 R_th」だけの超シンプルな電源に縮約できます。
+            </p>
+            <div class="formula-pill cobalt">I_L = V_th / (R_th + R_L)</div>
+          </article>
+
+          <article class="concept-card">
+            <span class="concept-code">02-D · TRANSIENT</span>
+            <h3>コンデンサとRC時定数 τ</h3>
+            <p>
+              コンデンサの電圧は瞬間的にはジャンプできません。抵抗 R を通じて指数関数的に充電され、時定数 τ = RC で 63.2%、5τ で 99.3% 到達します。
+            </p>
+            <div class="formula-pill">v_C(t) = E(1 − e^(−t/RC))</div>
+          </article>
+        </div>
+
+        <!-- Interactive Simulator 2: DC & RC Transient Workbench -->
+        <div class="lab-panel">
+          <div class="lab-header">
+            <div class="lab-heading-group">
+              <h3>実験室 2：直流回路＆RC過渡応答ワークベンチ</h3>
+              <p>抵抗値・電圧を変えたときの電流の流れ・発熱・分圧比と、RC回路の充電／放電カーブを切り替えて実験できます。</p>
+            </div>
+            <div class="lab-tabs" role="tablist">
+              <button type="button" class="lab-tab is-active" data-dc-tab="dc">直流直並列シミュレーター</button>
+              <button type="button" class="lab-tab" data-dc-tab="rc">RC 充電・放電 過渡応答</button>
+            </div>
+          </div>
+
+          <div class="lab-body">
+            <!-- Pane 2A: DC Circuit -->
+            <div class="lab-pane" data-dc-pane="dc">
+              <div class="lab-split">
+                <div class="canvas-frame">
+                  <div class="canvas-toolbar">
+                    <span>粒子の速度＝枝路電流の大きさ ／ 抵抗の赤熱光＝消費電力 P = I²R</span>
+                    <div class="preset-bar">
+                      <button type="button" class="preset-btn is-active" data-dc-topo="series">直列 (R₁+R₂)</button>
+                      <button type="button" class="preset-btn" data-dc-topo="parallel">並列 (R₁∥R₂)</button>
+                      <button type="button" class="preset-btn" data-dc-topo="combo">直並列 (R₁+R₂∥R₃)</button>
+                    </div>
+                  </div>
+                  <canvas id="dc-circuit-canvas" style="height:290px;" aria-label="直流回路シミュレーター"></canvas>
+                </div>
+
+                <div class="controls-stack">
+                  <div class="control-row">
+                    <div class="control-label-line">
+                      <label for="dc-v-slider">電源電圧 E</label>
+                      <span class="control-val" id="dc-v-val">12.0 V</span>
+                    </div>
+                    <input type="range" id="dc-v-slider" min="1" max="24" step="0.5" value="12" />
+                  </div>
+                  <div class="control-row">
+                    <div class="control-label-line">
+                      <label for="dc-r1-slider">抵抗 R₁</label>
+                      <span class="control-val" id="dc-r1-val">100 Ω</span>
+                    </div>
+                    <input type="range" id="dc-r1-slider" min="10" max="1000" step="10" value="100" />
+                  </div>
+                  <div class="control-row">
+                    <div class="control-label-line">
+                      <label for="dc-r2-slider">抵抗 R₂</label>
+                      <span class="control-val" id="dc-r2-val">200 Ω</span>
+                    </div>
+                    <input type="range" id="dc-r2-slider" min="10" max="1000" step="10" value="200" />
+                  </div>
+                  <div class="control-row" id="dc-r3-row" hidden>
+                    <div class="control-label-line">
+                      <label for="dc-r3-slider">抵抗 R₃</label>
+                      <span class="control-val" id="dc-r3-val">200 Ω</span>
+                    </div>
+                    <input type="range" id="dc-r3-slider" min="10" max="1000" step="10" value="200" />
+                  </div>
+
+                  <div class="readout-grid">
+                    <div class="readout-box">
+                      <span class="readout-label">合成抵抗 R_eq</span>
+                      <span class="readout-value" id="dc-req">300.0 Ω</span>
+                    </div>
+                    <div class="readout-box">
+                      <span class="readout-label">総電流 I_total</span>
+                      <span class="readout-value teal" id="dc-itot">40.0 mA</span>
+                    </div>
+                    <div class="readout-box">
+                      <span class="readout-label">総消費電力 P</span>
+                      <span class="readout-value accent" id="dc-ptot">0.48 W</span>
+                    </div>
+                    <div class="readout-box">
+                      <span class="readout-label">各部の電圧降下</span>
+                      <span class="readout-value" style="font-size:0.82rem;" id="dc-branch-summary">V₁=4.0V / V₂=8.0V</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Pane 2B: RC Transient -->
+            <div class="lab-pane" data-dc-pane="rc" hidden>
+              <div class="lab-split">
+                <div class="canvas-frame">
+                  <div class="canvas-toolbar">
+                    <span>銅色: コンデンサ電圧 v_C(t) ／ 青緑: 電流 |i(t)|</span>
+                    <div class="preset-bar">
+                      <button type="button" class="preset-btn is-active" data-rc-mode="charge">充電 (SW → 電源E)</button>
+                      <button type="button" class="preset-btn" data-rc-mode="discharge">放電 (SW → GND)</button>
+                    </div>
+                  </div>
+                  <canvas id="rc-transient-canvas" style="height:290px;" aria-label="RC過渡応答シミュレーター"></canvas>
+                </div>
+
+                <div class="controls-stack">
+                  <div class="control-row">
+                    <div class="control-label-line">
+                      <label for="rc-e-slider">電源電圧 E</label>
+                      <span class="control-val" id="rc-e-val">10.0 V</span>
+                    </div>
+                    <input type="range" id="rc-e-slider" min="1" max="20" step="0.5" value="10" />
+                  </div>
+                  <div class="control-row">
+                    <div class="control-label-line">
+                      <label for="rc-r-slider">抵抗 R</label>
+                      <span class="control-val" id="rc-r-val">10 kΩ</span>
+                    </div>
+                    <input type="range" id="rc-r-slider" min="1" max="100" step="1" value="10" />
+                  </div>
+                  <div class="control-row">
+                    <div class="control-label-line">
+                      <label for="rc-c-slider">静電容量 C</label>
+                      <span class="control-val" id="rc-c-val">100 μF</span>
+                    </div>
+                    <input type="range" id="rc-c-slider" min="1" max="200" step="1" value="100" />
+                  </div>
+                  <div class="control-row">
+                    <div class="control-label-line">
+                      <label for="rc-t-slider">観測時刻カーソル t</label>
+                      <span class="control-val" id="rc-t-val">1.00 τ (1.00 s)</span>
+                    </div>
+                    <input type="range" id="rc-t-slider" min="0" max="5" step="0.05" value="1" />
+                  </div>
+
+                  <div class="readout-grid">
+                    <div class="readout-box">
+                      <span class="readout-label">時定数 τ = RC</span>
+                      <span class="readout-value accent" id="rc-tau-out">1.000 s</span>
+                    </div>
+                    <div class="readout-box">
+                      <span class="readout-label">充電完了目安 5τ</span>
+                      <span class="readout-value" id="rc-5tau-out">5.00 s</span>
+                    </div>
+                    <div class="readout-box">
+                      <span class="readout-label">時刻 t の電圧 v_C(t)</span>
+                      <span class="readout-value teal" id="rc-vc-out">6.32 V</span>
+                    </div>
+                    <div class="readout-box">
+                      <span class="readout-label">時刻 t の電流 i(t)</span>
+                      <span class="readout-value" id="rc-ic-out">0.37 mA</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         CHAPTER 3: AC Circuits, Phasors & RLC Resonance
+         ==================================================================== -->
+    <section class="chapter" id="ac-circuits">
+      <div class="container">
+        <header class="chapter-header">
+          <p class="chapter-eyebrow">CHAPTER 03 · AC CIRCUITS, PHASORS &amp; RESONANCE</p>
+          <h2 class="chapter-title">交流回路・複素インピーダンス・RLC共振とフィルタ</h2>
+          <p class="chapter-intro">
+            交流の最大の難所である「位相のズレ」は、虚数単位 j を使った複素インピーダンスと回転ベクトル（フェーザ図）を導入すると、
+            直流と同じオームの法則 V̇ = Ż İ だけで解けるようになります。共振現象を3画面連動シミュレーターで体感しましょう。
+          </p>
+        </header>
+
+        <div class="concept-grid">
+          <article class="concept-card">
+            <span class="concept-code">03-A · IMPEDANCE</span>
+            <h3>3素子の複素インピーダンス</h3>
+            <p>
+              コイルは周波数が高いほど電流を通しにくく電圧が90°進みます（+jωL）。コンデンサは周波数が高いほど通しやすく電圧が90°遅れます（1/jωC = −j/ωC）。
+            </p>
+            <div class="formula-pill">Z = R + j(ωL − 1/ωC)</div>
+            <p class="intuition-note"><strong>覚え方：</strong>CIVIL（CではIがVより先、LではVがIより先）と覚えると符号ミスが消えます。</p>
+          </article>
+
+          <article class="concept-card">
+            <span class="concept-code">03-B · RESONANCE</span>
+            <h3>RLC直列共振と Q 値</h3>
+            <p>
+              ωL = 1/(ωC) を満たす共振周波数 f₀ では、コイルとコンデンサの電圧が逆相で打ち消し合い、全体インピーダンスが最小 R・電流が最大になります。
+            </p>
+            <div class="formula-pill teal">f₀ = 1 / (2π√(LC)) ,  Q = (1/R)√(L/C)</div>
+            <p class="intuition-note"><strong>応用：</strong>特定の放送局の電波だけを選び出すラジオ同調回路や、ワイヤレス給電の効率最大化に使われます。</p>
+          </article>
+
+          <article class="concept-card">
+            <span class="concept-code">03-C · AC POWER</span>
+            <h3>有効電力・無効電力・力率 cosφ</h3>
+            <p>
+              電圧と電流に位相差 φ があると、電源と負荷の間を往復するだけで仕事をしない「無効電力 Q」が発生します。力率改善コンデンサで φ→0 に近づけるのが電力工学の要です。
+            </p>
+            <div class="formula-pill cobalt">P = VI cosφ , Q = VI sinφ , S = √(P²+Q²)</div>
+            <p class="intuition-note"><strong>実務：</strong>高圧受電設備では力率が85%を上回ると電気料金が割引され、下回ると割増になります。</p>
+          </article>
+        </div>
+
+        <!-- Interactive Simulator 3: RLC Resonance + Phasor + Bode -->
+        <div class="lab-panel">
+          <div class="lab-header">
+            <div class="lab-heading-group">
+              <h3>実験室 3：RLC直列共振・フェーザ図＆周波数特性ラボ</h3>
+              <p>R・L・C・駆動周波数 f を操作して、時間波形・ベクトル合成（フェーザ）・共振ピークの3つが連動する様子を確認しましょう。</p>
+            </div>
+            <button type="button" class="btn btn-primary btn-sm" id="rlc-tune-btn">共振周波数 f₀ に自動同調</button>
+          </div>
+
+          <div class="lab-body">
+            <div class="lab-split">
+              <div>
+                <div class="rlc-visual-grid">
+                  <div class="canvas-frame">
+                    <canvas id="rlc-wave-canvas" style="height:210px;" aria-label="RLC時間波形"></canvas>
+                  </div>
+                  <div class="canvas-frame">
+                    <canvas id="rlc-phasor-canvas" style="height:210px;" aria-label="RLCフェーザベクトル図"></canvas>
+                  </div>
+                </div>
+                <div class="canvas-frame">
+                  <canvas id="rlc-bode-canvas" style="height:175px;" aria-label="RLC周波数応答カーブ"></canvas>
+                </div>
+              </div>
+
+              <div class="controls-stack">
+                <div class="control-row">
+                  <div class="control-label-line">
+                    <label for="rlc-r-slider">抵抗 R</label>
+                    <span class="control-val" id="rlc-r-val">25 Ω</span>
+                  </div>
+                  <input type="range" id="rlc-r-slider" min="5" max="150" step="5" value="25" />
+                </div>
+                <div class="control-row">
+                  <div class="control-label-line">
+                    <label for="rlc-l-slider">インダクタンス L</label>
+                    <span class="control-val" id="rlc-l-val">20 mH</span>
+                  </div>
+                  <input type="range" id="rlc-l-slider" min="1" max="50" step="1" value="20" />
+                </div>
+                <div class="control-row">
+                  <div class="control-label-line">
+                    <label for="rlc-c-slider">静電容量 C</label>
+                    <span class="control-val" id="rlc-c-val">10.0 μF</span>
+                  </div>
+                  <input type="range" id="rlc-c-slider" min="0.5" max="50" step="0.5" value="10" />
+                </div>
+                <div class="control-row">
+                  <div class="control-label-line">
+                    <label for="rlc-f-slider">駆動周波数 f</label>
+                    <span class="control-val" id="rlc-f-val">240 Hz</span>
+                  </div>
+                  <input type="range" id="rlc-f-slider" min="20" max="2000" step="5" value="240" />
+                </div>
+
+                <div class="readout-grid">
+                  <div class="readout-box">
+                    <span class="readout-label">共振周波数 f₀</span>
+                    <span class="readout-value accent" id="rlc-f0-out">355.9 Hz</span>
+                  </div>
+                  <div class="readout-box">
+                    <span class="readout-label">合成インピーダンス |Z|</span>
+                    <span class="readout-value" id="rlc-z-out">43.8 Ω</span>
+                  </div>
+                  <div class="readout-box">
+                    <span class="readout-label">電流実効値 I_rms</span>
+                    <span class="readout-value teal" id="rlc-i-out">2.28 A</span>
+                  </div>
+                  <div class="readout-box">
+                    <span class="readout-label">位相差 φ (V基準)</span>
+                    <span class="readout-value" id="rlc-phi-out">-55.2°</span>
+                  </div>
+                  <div class="readout-box">
+                    <span class="readout-label">鋭さ Q値</span>
+                    <span class="readout-value" id="rlc-q-out">1.79</span>
+                  </div>
+                  <div class="readout-box">
+                    <span class="readout-label">有効電力 P (力率)</span>
+                    <span class="readout-value" style="font-size:0.86rem;" id="rlc-p-out">130 W</span>
+                  </div>
+                </div>
+
+                <div class="lab-insight" id="rlc-insight"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SPONSOR BANNER 1: HisatorNotebook PR Ad
+         ==================================================================== -->
+    <aside class="sponsor-section" aria-label="スポンサー広告：HisatorNotebook">
+      <div class="container">
+        <div class="sponsor-card">
+          <div class="sponsor-logo-col">
+            <img
+              class="sponsor-logo"
+              src="./assets/hisator-logo.png"
+              width="68"
+              height="68"
+              alt="HisatorNotebook アプリアイコン"
+              decoding="async"
+            />
+            <span class="sponsor-pr-badge">PR · 広告</span>
+          </div>
+          <div>
+            <p class="sponsor-eyebrow">ALL-IN-ONE AI WORKSPACE · Windows / Android</p>
+            <h2 class="sponsor-title">電気電子工学の回路メモ・データシートPDF・講義動画・電験対策を、1つのアプリに。</h2>
+            <p class="sponsor-desc">
+              <strong>HisatorNotebook</strong> は、階層マインドマップ・PDF直接ペン書き込み・広告なしの集中動画プレイヤー・3大AI連携（ChatGPT / Gemini / Claude）・317資格試験対策を統合したオールインワン・ワークスペース。電験三種・電気工事士の体系整理やデータシート読解・4画面分割での学習に最適です。
+            </p>
+            <ul class="sponsor-features">
+              <li>階層マインドマップ</li>
+              <li>PDF / Office / Markdown 編集</li>
+              <li>広告なし集中動画プレイヤー</li>
+              <li>3大AI ＆ 317資格試験対策</li>
+              <li>4画面分割ワークスペース</li>
+            </ul>
+          </div>
+          <div class="sponsor-cta">
+            <a
+              class="btn btn-primary"
+              id="ad-mid-cta"
+              href="https://hisator-notebook.com/"
+              target="_blank"
+              rel="sponsored noopener noreferrer"
+            >
+              HisatorNotebook 公式サイトを見る ↗
+            </a>
+            <span class="sponsor-platform-note">Windows 10/11 · Android 8.0+ · 30言語対応</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ====================================================================
+         CHAPTER 4: Semiconductor Devices & Analog Electronics
+         ==================================================================== -->
+    <section class="chapter alt-band" id="semiconductors">
+      <div class="container">
+        <header class="chapter-header">
+          <p class="chapter-eyebrow">CHAPTER 04 · SEMICONDUCTORS &amp; ANALOG ELECTRONICS</p>
+          <h2 class="chapter-title">半導体デバイスとアナログ電子回路：ダイオード・MOSFET・オペアンプ</h2>
+          <p class="chapter-intro">
+            シリコン結晶にわずか数百万分の1の不純物を混ぜる「ドーピング」が、現代のスマホ・EV・AIデータセンターのすべてを生み出しました。
+            整流作用からCMOSトランジスタ、そしてアナログ設計の王様「オペアンプ」まで仕組みを解き明かします。
+          </p>
+        </header>
+
+        <div class="concept-grid">
+          <article class="concept-card">
+            <span class="concept-code">04-A · PN JUNCTION</span>
+            <h3>n型・p型半導体と pn接合ダイオード</h3>
+            <p>
+              4価の Si に5価のリン (P) を混ぜると自由電子が余る「n型」、3価のホウ素 (B) を混ぜると電子の抜け穴（正孔）ができる「p型」になります。接合面の空乏層が一方向通行の整流作用を生みます。
+            </p>
+            <div class="formula-pill">I = I_S ( e^(V / (nV_T)) − 1 )</div>
+            <p class="intuition-note"><strong>順方向電圧 V_F：</strong>シリコンで約 0.7 V、ショットキーで約 0.3 V、青色LEDではバンドギャップが広く約 3.0 V。</p>
+          </article>
+
+          <article class="concept-card">
+            <span class="concept-code">04-B · TRANSISTOR / MOSFET</span>
+            <h3>MOSFET と CMOS の革命</h3>
+            <p>
+              ゲート電極の薄い絶縁膜越しに電界をかけるだけでソース〜ドレイン間の電流を ON/OFF 制御できます。ゲート電流がほぼゼロのため超集積化が可能で、先端チップには1000億個以上が載ります。
+            </p>
+            <div class="formula-pill teal">I_D = ½ μ C_ox (W/L) (V_GS − V_th)²</div>
+            <p class="intuition-note"><strong>CMOSの秘密：</strong>pMOSとnMOSを直列に組むことで、0か1の静止状態では電流経路が遮断され発熱が劇的に減ります。</p>
+          </article>
+
+          <article class="concept-card">
+            <span class="concept-code">04-C · OP-AMP</span>
+            <h3>オペアンプと負帰還・バーチャルショート</h3>
+            <p>
+              裸の利得が10万倍以上あるオペアンプに出力から反転入力へ負帰還をかけると、2つの入力端子電圧が自動的に一致（V₊ ≈ V₋）し、外付け抵抗比だけで極めて正確な増幅率が得られます。
+            </p>
+            <div class="formula-pill cobalt">反転: A_v = −R_f/R_in ｜ 非反転: 1 + R_f/R_in</div>
+            <p class="intuition-note"><strong>落とし穴：</strong>出力は電源レール（±Vcc）を超えられず、過剰な増幅を行うと波形の頭が平らに潰れる「クリッピング」が起きます。</p>
+          </article>
+        </div>
+
+        <!-- Semiconductor Material Comparison Table -->
+        <div class="data-table-wrap" style="margin-bottom:28px;">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>半導体材料</th>
+                <th>バンドギャップ E_g</th>
+                <th>特徴</th>
+                <th>主な活躍分野</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>シリコン (Si)</strong></td>
+                <td class="mono">1.12 eV</td>
+                <td>資源豊富・高品質酸化膜 SiO₂ を作れ超微細加工に最適</td>
+                <td>CPU、GPU、DRAM、太陽電池、一般IC</td>
+              </tr>
+              <tr>
+                <td><strong>ガリウムヒ素 (GaAs)</strong></td>
+                <td class="mono">1.42 eV</td>
+                <td>電子移動度が Si の約6倍・直接遷移型で発光効率が高い</td>
+                <td>スマホRF高周波アンプ、光通信レーザー、赤色LED</td>
+              </tr>
+              <tr>
+                <td><strong>炭化ケイ素 (SiC)</strong></td>
+                <td class="mono">3.26 eV</td>
+                <td>絶縁破壊電界が Si の約10倍・高温動作に強く低損失</td>
+                <td>電気自動車 (EV) インバータ、新幹線・太陽光パワーコン</td>
+              </tr>
+              <tr>
+                <td><strong>窒化ガリウム (GaN)</strong></td>
+                <td class="mono">3.40 eV</td>
+                <td>超高速スイッチングと青色・白色発光が可能</td>
+                <td>小型PD高速充電器、5G基地局アンプ、青色・白色LED</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Interactive Simulator 4: Diode Rectifier & Op-Amp Lab -->
+        <div class="lab-panel">
+          <div class="lab-header">
+            <div class="lab-heading-group">
+              <h3>実験室 4：ダイオード整流・平滑 ＆ オペアンプ増幅ラボ</h3>
+              <p>交流を直流に変換する平滑コンデンサの効果と、オペアンプの負帰還増幅・電源レールによるクリッピングを体験できます。</p>
+            </div>
+            <div class="lab-tabs" role="tablist">
+              <button type="button" class="lab-tab is-active" data-semi-tab="diode">ダイオード I-V ＆ 整流平滑</button>
+              <button type="button" class="lab-tab" data-semi-tab="opamp">オペアンプ増幅 ＆ クリッピング</button>
+            </div>
+          </div>
+
+          <div class="lab-body">
+            <!-- Pane 4A: Diode & Rectifier -->
+            <div class="lab-pane" data-semi-pane="diode">
+              <div class="lab-split">
+                <div class="lab-split-equal">
+                  <div class="canvas-frame">
+                    <canvas id="diode-iv-canvas" style="height:225px;" aria-label="ダイオードIV特性グラフ"></canvas>
+                  </div>
+                  <div class="canvas-frame">
+                    <canvas id="rectifier-canvas" style="height:225px;" aria-label="整流平滑波形グラフ"></canvas>
+                  </div>
+                </div>
+
+                <div class="controls-stack">
+                  <div class="field-group">
+                    <label for="diode-type-select">ダイオードの種類（順方向電圧降下 V_F）</label>
+                    <select class="field-select" id="diode-type-select">
+                      <option value="si" selected>シリコンダイオード (Si · V_F ≈ 0.7V)</option>
+                      <option value="sbd">ショットキーバリア (SBD · V_F ≈ 0.3V)</option>
+                      <option value="led">青色LED (GaN · V_F ≈ 3.0V)</option>
+                    </select>
+                  </div>
+                  <div class="preset-bar">
+                    <button type="button" class="preset-btn" data-rect-mode="half">半波整流 (1個)</button>
+                    <button type="button" class="preset-btn is-active" data-rect-mode="full">全波ブリッジ整流 (4個)</button>
+                  </div>
+                  <div class="control-row">
+                    <div class="control-label-line">
+                      <label for="rect-vm-slider">入力ACピーク電圧 V_m</label>
+                      <span class="control-val" id="rect-vm-val">12.0 V</span>
+                    </div>
+                    <input type="range" id="rect-vm-slider" min="5" max="24" step="0.5" value="12" />
+                  </div>
+                  <div class="control-row">
+                    <div class="control-label-line">
+                      <label for="rect-c-slider">平滑コンデンサ C (負荷 500Ω)</label>
+                      <span class="control-val" id="rect-c-val">100 μF</span>
+                    </div>
+                    <input type="range" id="rect-c-slider" min="0" max="470" step="10" value="100" />
+                  </div>
+
+                  <div class="readout-grid readout-grid-3">
+                    <div class="readout-box">
+                      <span class="readout-label">出力ピーク</span>
+                      <span class="readout-value" id="rect-vpeak-out">10.60 V</span>
+                    </div>
+                    <div class="readout-box">
+                      <span class="readout-label">平均直流 V_DC</span>
+                      <span class="readout-value teal" id="rect-vdc-out">9.82 V</span>
+                    </div>
+                    <div class="readout-box">
+                      <span class="readout-label">リップル ΔV_r</span>
+                      <span class="readout-value accent" id="rect-ripple-out">1.48 Vpp</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Pane 4B: Op-Amp -->
+            <div class="lab-pane" data-semi-pane="opamp" hidden>
+              <div class="lab-split">
+                <div class="canvas-frame">
+                  <div class="canvas-toolbar">
+                    <span>オペアンプ入出力オシロスコープ（電源レール ±Vcc を超えると飽和歪み発生）</span>
+                    <div class="preset-bar">
+                      <button type="button" class="preset-btn is-active" data-opamp-mode="inverting">反転増幅 (−Rf/Rin)</button>
+                      <button type="button" class="preset-btn" data-opamp-mode="noninverting">非反転増幅 (1+Rf/Rin)</button>
+                    </div>
+                  </div>
+                  <canvas id="opamp-canvas" style="height:265px;" aria-label="オペアンプ入出力波形"></canvas>
+                </div>
+
+                <div class="controls-stack">
+                  <div class="control-row">
+                    <div class="control-label-line">
+                      <label for="op-rin-slider">入力抵抗 R_in</label>
+                      <span class="control-val" id="op-rin-val">10 kΩ</span>
+                    </div>
+                    <input type="range" id="op-rin-slider" min="1" max="50" step="1" value="10" />
+                  </div>
+                  <div class="control-row">
+                    <div class="control-label-line">
+                      <label for="op-rf-slider">帰還抵抗 R_f</label>
+                      <span class="control-val" id="op-rf-val">40 kΩ</span>
+                    </div>
+                    <input type="range" id="op-rf-slider" min="1" max="100" step="1" value="40" />
+                  </div>
+                  <div class="control-row">
+                    <div class="control-label-line">
+                      <label for="op-vin-slider">入力振幅 V_in</label>
+                      <span class="control-val" id="op-vin-val">2.0 V</span>
+                    </div>
+                    <input type="range" id="op-vin-slider" min="0.2" max="5.0" step="0.2" value="2.0" />
+                  </div>
+                  <div class="control-row">
+                    <div class="control-label-line">
+                      <label for="op-vcc-slider">電源レール ±V_CC</label>
+                      <span class="control-val" id="op-vcc-val">±12 V</span>
+                    </div>
+                    <input type="range" id="op-vcc-slider" min="5" max="15" step="1" value="12" />
+                  </div>
+
+                  <div class="readout-grid readout-grid-3">
+                    <div class="readout-box">
+                      <span class="readout-label">電圧利得 A_v</span>
+                      <span class="readout-value accent" style="font-size:0.86rem;" id="op-gain-out">-4.00 倍</span>
+                    </div>
+                    <div class="readout-box">
+                      <span class="readout-label">実出力ピーク</span>
+                      <span class="readout-value" id="op-vout-peak">8.00 V</span>
+                    </div>
+                    <div class="readout-box">
+                      <span class="readout-label">動作状態</span>
+                      <span class="readout-value teal" style="font-size:0.86rem;" id="op-clip-status">正常線形増幅</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         CHAPTER 5: Digital Logic & Computer Hardware
+         ==================================================================== -->
+    <section class="chapter" id="digital-logic">
+      <div class="container">
+        <header class="chapter-header">
+          <p class="chapter-eyebrow">CHAPTER 05 · DIGITAL LOGIC &amp; HARDWARE DESIGN</p>
+          <h2 class="chapter-title">デジタル電子回路：0と1の論理ゲートから加算器・CPUへ</h2>
+          <p class="chapter-intro">
+            電圧を「LOW (0)」と「HIGH (1)」の2値に割り切ることで、微小なノイズを完全に打ち消し無限段の計算が可能になります。
+            基本論理ゲートから全加算器、そして4ビット2進加算器の桁上がり伝播まで実際にスイッチをパチパチ押して確かめましょう。
+          </p>
+        </header>
+
+        <div class="concept-grid">
+          <article class="concept-card">
+            <span class="concept-code">05-A · BOOLEAN &amp; UNIVERSAL</span>
+            <h3>ブール代数と万能ゲート (NAND / NOR)</h3>
+            <p>
+              ド・モルガンの法則により AND・OR・NOT は相互に変換可能です。実は NAND ゲート（CMOSトランジスタわずか4個）だけを組み合わせて現代のCPU全体を理論上すべて構成できます。
+            </p>
+            <div class="formula-pill">(A · B)̄ = Ā + B̄ ,  (A + B)̄ = Ā · B̄</div>
+          </article>
+
+          <article class="concept-card">
+            <span class="concept-code">05-B · SEQUENTIAL LOGIC</span>
+            <h3>組み合わせ回路 vs 順序回路 (クロック同期)</h3>
+            <p>
+              加算器のように現在の入力だけで出力が決まるのが「組み合わせ回路」。フリップフロップで過去の1ビットを記憶しクロックの刻みで状態遷移するのが「順序回路（レジスタ・カウンタ）」です。
+            </p>
+            <div class="formula-pill teal">Q(t+1) = D(t)  @ Clock Rising Edge</div>
+          </article>
+
+          <article class="concept-card">
+            <span class="concept-code">05-C · ADC &amp; SAMPLING</span>
+            <h3>アナログとデジタルの架け橋 (ADC / DAC)</h3>
+            <p>
+              現実世界の音やセンサー電圧をデジタル化するには「標本化（時間離散化）」と「量子化（振幅離散化）」を行います。標本化周波数 f_s が原信号上限の2倍超ならエイリアシングを防げます。
+            </p>
+            <div class="formula-pill cobalt">f_s &gt; 2 f_max ,  SQNR ≈ 6.02N + 1.76 dB</div>
+          </article>
+        </div>
+
+        <!-- Interactive Simulator 5: Logic Gate Explorer & 4-Bit Adder -->
+        <div class="lab-panel">
+          <div class="lab-header">
+            <div class="lab-heading-group">
+              <h3>実験室 5：インタラクティブ論理ゲート ＆ 4ビット2進加算器</h3>
+              <p>入力スイッチを 0/1 切り替えながら、配線の導通・真理値表・4ビット桁上がり伝播をライブ検証できます。</p>
+            </div>
+            <div class="lab-tabs" role="tablist">
+              <button type="button" class="lab-tab is-active" data-dig-tab="gates">論理ゲート＆真理値表</button>
+              <button type="button" class="lab-tab" data-dig-tab="adder">4ビット加算器 (Ripple-Carry)</button>
+            </div>
+          </div>
+
+          <div class="lab-body">
+            <!-- Pane 5A: Logic Gate Explorer -->
+            <div class="lab-pane" data-dig-pane="gates">
+              <div class="preset-bar" style="margin-bottom:16px;">
+                <button type="button" class="preset-btn" data-gate="AND">AND</button>
+                <button type="button" class="preset-btn" data-gate="OR">OR</button>
+                <button type="button" class="preset-btn" data-gate="NOT">NOT</button>
+                <button type="button" class="preset-btn is-active" data-gate="NAND">NAND (万能)</button>
+                <button type="button" class="preset-btn" data-gate="NOR">NOR (万能)</button>
+                <button type="button" class="preset-btn" data-gate="XOR">XOR</button>
+                <button type="button" class="preset-btn" data-gate="XNOR">XNOR</button>
+                <button type="button" class="preset-btn" data-gate="FULL_ADDER">全加算器 (FA)</button>
+              </div>
+
+              <div class="lab-split">
+                <div class="controls-stack">
+                  <div class="canvas-frame">
+                    <canvas id="logic-gate-canvas" style="height:220px;" aria-label="論理ゲート動作回路図"></canvas>
+                  </div>
+
+                  <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px;">
+                    <div class="bit-switch-row">
+                      <span style="font-size:0.82rem; font-weight:700; color:var(--text-secondary);">入力スイッチ：</span>
+                      <button type="button" class="bit-toggle is-high" id="logic-in-a">
+                        <span class="bit-toggle-label">IN A</span>
+                        <span class="bit-toggle-val">1</span>
+                      </button>
+                      <button type="button" class="bit-toggle" id="logic-in-b">
+                        <span class="bit-toggle-label">IN B</span>
+                        <span class="bit-toggle-val">0</span>
+                      </button>
+                      <button type="button" class="bit-toggle" id="logic-in-c" hidden>
+                        <span class="bit-toggle-label">C_in</span>
+                        <span class="bit-toggle-val">0</span>
+                      </button>
+                    </div>
+                  </div>
+
+                  <div class="lab-insight">
+                    <strong id="logic-gate-title">NAND（否定論理積・万能ゲート）</strong><br />
+                    <span class="mono" id="logic-gate-expr">Y = (A · B)̄</span> ／ CMOS構成：<span id="logic-gate-cmos">4個</span><br />
+                    <span id="logic-gate-desc"></span>
+                  </div>
+                </div>
+
+                <div>
+                  <p style="margin:0 0 8px; font-size:0.84rem; font-weight:700; color:var(--text-secondary);">真理値表（現在の入力行をハイライト）</p>
+                  <div class="data-table-wrap">
+                    <table class="data-table">
+                      <thead id="logic-truth-head"></thead>
+                      <tbody id="logic-truth-body"></tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Pane 5B: 4-Bit Adder -->
+            <div class="lab-pane" data-dig-pane="adder" hidden>
+              <div style="display:flex; flex-wrap:wrap; gap:16px; align-items:center; justify-content:space-between; margin-bottom:14px;">
+                <div class="bit-switch-row">
+                  <span class="mono" style="font-weight:700; color:var(--copper);">A =</span>
+                  <button type="button" class="bit-toggle" data-add-a="0"><span class="bit-toggle-label">A₃(8)</span><span class="bit-toggle-val">0</span></button>
+                  <button type="button" class="bit-toggle is-high" data-add-a="1"><span class="bit-toggle-label">A₂(4)</span><span class="bit-toggle-val">1</span></button>
+                  <button type="button" class="bit-toggle" data-add-a="2"><span class="bit-toggle-label">A₁(2)</span><span class="bit-toggle-val">0</span></button>
+                  <button type="button" class="bit-toggle is-high" data-add-a="3"><span class="bit-toggle-label">A₀(1)</span><span class="bit-toggle-val">1</span></button>
+                </div>
+
+                <div class="bit-switch-row">
+                  <span class="mono" style="font-weight:700; color:var(--cobalt);">B =</span>
+                  <button type="button" class="bit-toggle" data-add-b="0"><span class="bit-toggle-label">B₃(8)</span><span class="bit-toggle-val">0</span></button>
+                  <button type="button" class="bit-toggle" data-add-b="1"><span class="bit-toggle-label">B₂(4)</span><span class="bit-toggle-val">0</span></button>
+                  <button type="button" class="bit-toggle is-high" data-add-b="2"><span class="bit-toggle-label">B₁(2)</span><span class="bit-toggle-val">1</span></button>
+                  <button type="button" class="bit-toggle is-high" data-add-b="3"><span class="bit-toggle-label">B₀(1)</span><span class="bit-toggle-val">1</span></button>
+                </div>
+
+                <div class="preset-bar">
+                  <button type="button" class="preset-btn" data-adder-preset="5,3">5 + 3</button>
+                  <button type="button" class="preset-btn" data-adder-preset="10,5">10 + 5 (15)</button>
+                  <button type="button" class="preset-btn" data-adder-preset="12,9">12 + 9 (桁あふれ)</button>
+                </div>
+              </div>
+
+              <div class="canvas-frame" style="margin-bottom:14px;">
+                <canvas id="adder4-canvas" style="height:210px;" aria-label="4ビットリップルキャリー加算器"></canvas>
+              </div>
+
+              <div class="readout-grid readout-grid-3">
+                <div class="readout-box">
+                  <span class="readout-label">10進演算結果</span>
+                  <span class="readout-value accent" id="adder-dec-out">5 + 3 = 8</span>
+                </div>
+                <div class="readout-box">
+                  <span class="readout-label">2進数 / 16進数</span>
+                  <span class="readout-value" id="adder-bin-out">01000₂ (0x8)</span>
+                </div>
+                <div class="readout-box">
+                  <span class="readout-label">最上位キャリー状態</span>
+                  <span class="readout-value teal" id="adder-overflow-out">C_out = 0</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         CHAPTER 6: Signal Processing, Control, Power & Communications
+         ==================================================================== -->
+    <section class="chapter alt-band" id="signals-control">
+      <div class="container">
+        <header class="chapter-header">
+          <p class="chapter-eyebrow">CHAPTER 06 · SIGNALS, CONTROL, POWER &amp; COMMUNICATIONS</p>
+          <h2 class="chapter-title">信号処理・PID制御・電力＆通信システム：システム全体を制御する</h2>
+          <p class="chapter-intro">
+            個別の素子を束ねて社会インフラを動かすのが「信号処理」「自動制御」「電力・通信システム」です。
+            時間波形を周波数へ分解するフーリエ解析と、ロボットや工場を安定稼働させるPIDフィードバック制御を動かして掴みましょう。
+          </p>
+        </header>
+
+        <div class="concept-grid">
+          <article class="concept-card">
+            <span class="concept-code">06-A · FOURIER ANALYSIS</span>
+            <h3>フーリエ変換：波形を「音の和音」へ分解</h3>
+            <p>
+              角張った矩形波や音声も、実は周波数の異なる純粋な正弦波の重ね合わせです。周波数領域へ移すことで、ノイズだけを削るフィルタ設計や無線帯域の割り当てが一目瞭然になります。
+            </p>
+            <div class="formula-pill">f(t) = Σ (a_n cos nωt + b_n sin nωt)</div>
+          </article>
+
+          <article class="concept-card">
+            <span class="concept-code">06-B · FEEDBACK CONTROL</span>
+            <h3>PIDフィードバック制御の3要素</h3>
+            <p>
+              目標値との差（偏差 e）を常時監視し、<strong>P（比例）</strong>で即座に動かし、<strong>I（積分）</strong>でわずかなズレをゼロへ追い込み、<strong>D（微分）</strong>で行き過ぎ（オーバーシュート）にブレーキをかけます。
+            </p>
+            <div class="formula-pill teal">u(t) = K_p e + K_i ∫e dt + K_d (de/dt)</div>
+          </article>
+
+          <article class="concept-card">
+            <span class="concept-code">06-C · POWER &amp; SHANNON</span>
+            <h3>三相交流・インバータとシャノン限界</h3>
+            <p>
+              大電力では120°ずつずれた三相交流が瞬時電力一定で回転磁界を生みます。一方、通信では帯域幅 B と S/N 比が誤りなし伝送速度の上限 C = B log₂(1+S/N) を決定します。
+            </p>
+            <div class="formula-pill cobalt">P = √3 V_L I_L cosφ ｜ C = B log₂(1+S/N)</div>
+          </article>
+        </div>
+
+        <!-- Interactive Simulator 6: Fourier & PID Lab -->
+        <div class="lab-panel">
+          <div class="lab-header">
+            <div class="lab-heading-group">
+              <h3>実験室 6：フーリエ級数合成 ＆ PIDフィードバック制御ラボ</h3>
+              <p>高調波を足し合わせるほど矩形波へ近づく様子（ギブズ現象）と、P/I/Dゲインによる制御安定性の変化を体験しましょう。</p>
+            </div>
+            <div class="lab-tabs" role="tablist">
+              <button type="button" class="lab-tab is-active" data-sig-tab="fourier">フーリエ級数＆スペクトル</button>
+              <button type="button" class="lab-tab" data-sig-tab="pid">PID ステップ応答シミュレーター</button>
+            </div>
+          </div>
+
+          <div class="lab-body">
+            <!-- Pane 6A: Fourier -->
+            <div class="lab-pane" data-sig-pane="fourier">
+              <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; margin-bottom:14px;">
+                <div class="preset-bar">
+                  <button type="button" class="preset-btn is-active" data-fourier-wave="square">矩形波 (奇数次 1/n)</button>
+                  <button type="button" class="preset-btn" data-fourier-wave="sawtooth">ノコギリ波 (全次数 1/n)</button>
+                  <button type="button" class="preset-btn" data-fourier-wave="triangle">三角波 (奇数次 1/n²)</button>
+                  <button type="button" class="preset-btn" data-fourier-wave="rectified">全波整流波 (偶数次)</button>
+                </div>
+                <label style="display:inline-flex; align-items:center; gap:7px; font-size:0.84rem; cursor:pointer;">
+                  <input type="checkbox" id="fourier-show-ideal" checked />
+                  <span>理想波形を点線で比較表示</span>
+                </label>
+              </div>
+
+              <div class="control-row" style="margin-bottom:14px;">
+                <div class="control-label-line">
+                  <label for="fourier-n-slider">重ね合わせる高調波の最大次数 N</label>
+                  <span class="control-val" id="fourier-n-val">最大 7 次高調波まで合成</span>
+                </div>
+                <input type="range" id="fourier-n-slider" min="1" max="25" step="1" value="7" />
+              </div>
+
+              <div class="lab-split-equal">
+                <div class="canvas-frame">
+                  <canvas id="fourier-wave-canvas" style="height:235px;" aria-label="フーリエ合成時間波形"></canvas>
+                </div>
+                <div class="canvas-frame">
+                  <canvas id="fourier-spec-canvas" style="height:235px;" aria-label="周波数スペクトル棒グラフ"></canvas>
+                </div>
+              </div>
+            </div>
+
+            <!-- Pane 6B: PID Control -->
+            <div class="lab-pane" data-sig-pane="pid" hidden>
+              <div class="lab-split">
+                <div class="canvas-frame">
+                  <div class="canvas-toolbar">
+                    <span>2次系プラント（モーター位置／温度制御モデル）のステップ応答</span>
+                    <label style="display:inline-flex; align-items:center; gap:6px; cursor:pointer;">
+                      <input type="checkbox" id="pid-disturbance" checked />
+                      <span>t=5s に外乱印加</span>
+                    </label>
+                  </div>
+                  <canvas id="pid-canvas" style="height:260px;" aria-label="PID制御ステップ応答"></canvas>
+                </div>
+
+                <div class="controls-stack">
+                  <div class="preset-bar">
+                    <button type="button" class="preset-btn" data-pid-preset="3.5,0,0">Pのみ (偏差残る)</button>
+                    <button type="button" class="preset-btn" data-pid-preset="4.0,3.2,0">PI (振動気味)</button>
+                    <button type="button" class="preset-btn is-active" data-pid-preset="6.0,3.5,2.4">最適 PID</button>
+                    <button type="button" class="preset-btn" data-pid-preset="10.0,7.5,0.2">過大ゲイン</button>
+                  </div>
+
+                  <div class="control-row">
+                    <div class="control-label-line">
+                      <label for="pid-kp-slider">比例ゲイン K_p（応答の速さ）</label>
+                      <span class="control-val" id="pid-kp-val">6.0</span>
+                    </div>
+                    <input type="range" id="pid-kp-slider" min="0" max="12" step="0.2" value="6.0" />
+                  </div>
+                  <div class="control-row">
+                    <div class="control-label-line">
+                      <label for="pid-ki-slider">積分ゲイン K_i（定常偏差を消す）</label>
+                      <span class="control-val" id="pid-ki-val">3.5</span>
+                    </div>
+                    <input type="range" id="pid-ki-slider" min="0" max="8" step="0.2" value="3.5" />
+                  </div>
+                  <div class="control-row">
+                    <div class="control-label-line">
+                      <label for="pid-kd-slider">微分ゲイン K_d（ブレーキ・制振）</label>
+                      <span class="control-val" id="pid-kd-val">2.4</span>
+                    </div>
+                    <input type="range" id="pid-kd-slider" min="0" max="6" step="0.1" value="2.4" />
+                  </div>
+
+                  <div class="readout-grid">
+                    <div class="readout-box">
+                      <span class="readout-label">立ち上がり時間 T_r</span>
+                      <span class="readout-value" id="pid-rise-out">0.72 s</span>
+                    </div>
+                    <div class="readout-box">
+                      <span class="readout-label">オーバーシュート</span>
+                      <span class="readout-value accent" id="pid-os-out">5.8 %</span>
+                    </div>
+                    <div class="readout-box">
+                      <span class="readout-label">整定時間 (±2%)</span>
+                      <span class="readout-value teal" id="pid-settle-out">2.10 s</span>
+                    </div>
+                    <div class="readout-box">
+                      <span class="readout-label">最終定常偏差</span>
+                      <span class="readout-value" id="pid-err-out">0.0 %</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         CHAPTER 7: Practical Engineering Workbench & Formula Cheat Sheet
+         ==================================================================== -->
+    <section class="chapter" id="workbench">
+      <div class="container">
+        <header class="chapter-header">
+          <p class="chapter-eyebrow">CHAPTER 07 · PRACTICAL TOOLS &amp; FORMULA SHEET</p>
+          <h2 class="chapter-title">エンジニアリング計算ツール ＆ 必須公式チートシート</h2>
+          <p class="chapter-intro">
+            電子工作や実験レポート・資格勉強で頻繁に使う「抵抗カラーコード解読機」「デシベル (dB / dBm) 換算器」「電気電子工学24公式集」をまとめました。
+          </p>
+        </header>
+
+        <div class="tool-grid">
+          <!-- Tool 1: Resistor Color Code -->
+          <div class="tool-card">
+            <h3>4バンド抵抗カラーコード解読機</h3>
+            <p>色帯を選ぶと抵抗値・許容差・実測範囲を即計算します（語呂：黒い礼服・茶一色・赤に・橙三…）。</p>
+
+            <div class="resistor-visual">
+              <svg viewBox="0 0 320 74" width="300" height="70" style="margin:0 auto;" aria-label="抵抗器カラーコード図">
+                <line x1="8" y1="37" x2="72" y2="37" stroke="#9aa4b2" stroke-width="6" stroke-linecap="round" />
+                <line x1="248" y1="37" x2="312" y2="37" stroke="#9aa4b2" stroke-width="6" stroke-linecap="round" />
+                <rect x="68" y="14" width="184" height="46" rx="14" fill="#d9be8b" stroke="#8a7248" stroke-width="2" />
+                <rect id="res-svg-b1" x="96" y="14" width="16" height="46" fill="#6f3f1d" />
+                <rect id="res-svg-b2" x="128" y="14" width="16" height="46" fill="#1b1d20" />
+                <rect id="res-svg-bm" x="160" y="14" width="16" height="46" fill="#c82829" />
+                <rect id="res-svg-bt" x="212" y="14" width="16" height="46" fill="#c9a23f" />
+              </svg>
+              <div class="mono" style="font-size:1.35rem; font-weight:700; color:var(--copper); margin-top:6px;" id="res-value-out">1 kΩ ±5%</div>
+              <div class="mono" style="font-size:0.78rem; color:var(--text-muted);" id="res-range-out">許容範囲: 950 Ω 〜 1.05 kΩ</div>
+            </div>
+
+            <div class="resistor-select-grid">
+              <div class="field-group">
+                <label for="res-b1">第1帯 (十の位)</label>
+                <select class="field-select" id="res-b1"></select>
+              </div>
+              <div class="field-group">
+                <label for="res-b2">第2帯 (一の位)</label>
+                <select class="field-select" id="res-b2"></select>
+              </div>
+              <div class="field-group">
+                <label for="res-mult">第3帯 (乗数)</label>
+                <select class="field-select" id="res-mult"></select>
+              </div>
+              <div class="field-group">
+                <label for="res-tol">第4帯 (誤差)</label>
+                <select class="field-select" id="res-tol"></select>
+              </div>
+            </div>
+
+            <div class="preset-bar">
+              <button type="button" class="preset-btn" data-res-preset="2,2,1,10">220 Ω (LED用)</button>
+              <button type="button" class="preset-btn" data-res-preset="1,0,2,10">1 kΩ</button>
+              <button type="button" class="preset-btn" data-res-preset="4,7,2,10">4.7 kΩ (I2Cプルアップ)</button>
+              <button type="button" class="preset-btn" data-res-preset="1,0,3,1">10 kΩ (±1%)</button>
+            </div>
+          </div>
+
+          <!-- Tool 2: dB & dBm Converter -->
+          <div class="tool-card">
+            <h3>デシベル (dB) ＆ 絶対電力 (dBm) 換算機</h3>
+            <p>増幅器・フィルタ・無線通信で頻出する対数表記 dB と倍率・mW 電力値をリアルタイム相互確認できます。</p>
+
+            <div class="controls-stack">
+              <div class="field-group">
+                <label for="db-input">利得・減衰量 [dB]</label>
+                <input class="field-input mono" type="number" id="db-input" value="20" step="1" />
+              </div>
+
+              <div class="preset-bar">
+                <button type="button" class="preset-btn" data-db-preset="-3">-3 dB (遮断点)</button>
+                <button type="button" class="preset-btn" data-db-preset="3">+3 dB (電力2倍)</button>
+                <button type="button" class="preset-btn" data-db-preset="6">+6 dB (電圧2倍)</button>
+                <button type="button" class="preset-btn" data-db-preset="20">+20 dB (電圧10倍)</button>
+                <button type="button" class="preset-btn" data-db-preset="40">+40 dB (電圧100倍)</button>
+              </div>
+
+              <div class="readout-grid">
+                <div class="readout-box">
+                  <span class="readout-label">電力比 P₂/P₁ = 10^(dB/10)</span>
+                  <span class="readout-value accent" id="db-power-ratio">100.000 倍</span>
+                </div>
+                <div class="readout-box">
+                  <span class="readout-label">電圧・振幅比 V₂/V₁ = 10^(dB/20)</span>
+                  <span class="readout-value teal" id="db-volt-ratio">10.000 倍</span>
+                </div>
+              </div>
+
+              <div class="field-group" style="padding-top:10px; border-top:1px solid var(--border);">
+                <label for="dbm-input">無線・RF 絶対電力 [dBm]（0 dBm = 1 mW 基準）</label>
+                <div style="display:grid; grid-template-columns: 1fr 1fr; gap:10px; align-items:center;">
+                  <input class="field-input mono" type="number" id="dbm-input" value="20" step="1" />
+                  <div class="readout-box" style="padding:7px 10px;">
+                    <span class="readout-label">実電力換算</span>
+                    <span class="readout-value" id="dbm-power-out">100.000 mW</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Formula Cheat Sheet -->
+        <div id="formulas-block">
+          <h3 style="margin:0 0 12px; font-size:1.18rem; font-weight:700;">電気電子工学・必須24公式チートシート</h3>
+          <div class="formula-filter-bar" id="formula-filter-bar"></div>
+          <div class="formula-cards-grid" id="formula-cards-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         CHAPTER 8: Interactive Quiz & Glossary
+         ==================================================================== -->
+    <section class="chapter alt-band" id="quiz-glossary">
+      <div class="container">
+        <header class="chapter-header">
+          <p class="chapter-eyebrow">CHAPTER 08 · INTERACTIVE QUIZ &amp; GLOSSARY</p>
+          <h2 class="chapter-title">理解度チェッククイズ（16問）＆ 電気電子工学用語辞書（42語）</h2>
+          <p class="chapter-intro">
+            学んだ知識を4択演習クイズでアウトプットし、曖昧な用語はその場で辞書から検索して定着させましょう。
+          </p>
+        </header>
+
+        <div class="quiz-glossary-grid">
+          <!-- Quiz Card -->
+          <div class="quiz-card">
+            <div class="quiz-top-bar">
+              <div>
+                <h3 style="margin:0; font-size:1.12rem;">電気電子工学 理解度チェック</h3>
+                <span class="mono" style="font-size:0.78rem; color:var(--text-muted);" id="quiz-counter-label">読み込み中...</span>
+              </div>
+              <div class="preset-bar" id="quiz-cat-bar"></div>
+            </div>
+            <div class="quiz-progress-track">
+              <div class="quiz-progress-fill" id="quiz-progress-fill"></div>
+            </div>
+            <div id="quiz-stage"></div>
+          </div>
+
+          <!-- Glossary Block -->
+          <div id="glossary-block">
+            <div class="glossary-controls">
+              <input
+                type="search"
+                class="glossary-search"
+                id="glossary-search-input"
+                placeholder="用語・英語表記・公式を検索（例: MOSFET, 共振, ボード線図, PID）"
+                aria-label="用語辞書を検索"
+              />
+              <span class="mono" style="font-size:0.82rem; color:var(--text-muted);" id="glossary-count">42 / 42 語</span>
+            </div>
+            <div class="formula-filter-bar" id="glossary-cat-bar"></div>
+            <div class="glossary-grid" id="glossary-grid"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SPONSOR BANNER 2: Compact Pre-Footer PR Strip
+         ==================================================================== -->
+    <aside class="sponsor-section" aria-label="スポンサー案内：HisatorNotebook">
+      <div class="container">
+        <div class="sponsor-compact">
+          <div class="sponsor-compact-left">
+            <img
+              class="sponsor-compact-logo"
+              src="./assets/hisator-logo.png"
+              width="48"
+              height="48"
+              alt="HisatorNotebook"
+              decoding="async"
+            />
+            <div class="sponsor-compact-text">
+              <div style="display:flex; align-items:center; gap:8px; margin-bottom:2px;">
+                <span class="sponsor-pr-badge">PR · 広告</span>
+                <span style="font-size:0.76rem; color:var(--text-muted);">Windows / Android 対応</span>
+              </div>
+              <h3>学んだ電気電子工学を「自分だけの知識マップ」に整理しませんか？ — HisatorNotebook</h3>
+              <p>マインドマップ・PDF書き込み・広告なし動画学習・3大AI・317資格試験対策を1つに統合。無料で始められます。</p>
+            </div>
+          </div>
+          <a
+            class="btn btn-primary btn-sm"
+            id="ad-bottom-cta"
+            href="https://hisator-notebook.com/"
+            target="_blank"
+            rel="sponsored noopener noreferrer"
+          >
+            hisator-notebook.com を見る ↗
+          </a>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <!-- Site Footer with Real-Time Visitor Counter -->
+  <footer class="site-footer" id="visitor-counter">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-about">
+          <a class="brand" href="#top">
+            <img class="brand-mark" src="./favicon.svg" width="30" height="30" alt="" />
+            <span>
+              電気電子工学アトラス
+              <span class="brand-sub">Electrical &amp; Electronic Engineering Atlas</span>
+            </span>
+          </a>
+          <p>
+            電磁気学・電気回路・交流共振・半導体デバイス・デジタル論理・信号処理と自動制御まで、
+            電気電子工学の基礎から応用をブラウザ上のインタラクティブ実験室で直感的に学べるオープン学習サイトです。
+          </p>
+        </div>
+
+        <!-- Visitor Counter Card -->
+        <div class="visitor-counter-card" aria-label="来客数カウンター">
+          <div class="vc-header">
+            <h2 class="vc-title">来客数カウンター (Visitor Counter)</h2>
+            <span class="vc-status">
+              <span class="vc-dot" id="vc-status-dot" aria-hidden="true"></span>
+              <span id="vc-status-note">集計中...</span>
+            </span>
+          </div>
+          <div class="vc-stats-grid">
+            <div class="vc-stat">
+              <span class="vc-stat-label">累計来客数</span>
+              <span class="vc-stat-num" id="footer-visitor-count">---</span>
+              <span class="vc-stat-sub">TOTAL VISITORS</span>
+            </div>
+            <div class="vc-stat">
+              <span class="vc-stat-label">本日の来客数</span>
+              <span class="vc-stat-num" id="footer-today-count">---</span>
+              <span class="vc-stat-sub" id="vc-today-date">JST TODAY</span>
+            </div>
+            <div class="vc-stat">
+              <span class="vc-stat-label">あなたの訪問</span>
+              <span class="vc-stat-num" id="personal-visit-count">1</span>
+              <span class="vc-stat-sub">YOUR VISITS</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 電気電子工学アトラス — Published on GitHub Pages</span>
+        <div class="footer-links">
+          <a href="https://hisator-notebook.com/" target="_blank" rel="sponsored noopener noreferrer">
+            <span>HisatorNotebook</span>
+            <span class="sponsor-pr-badge" style="font-size:0.62rem; padding:1px 5px;">広告</span>
+          </a>
+          <a href="https://github.com/PG-Darksan/electrical-engineering" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="#top">ページ先頭へ ↑</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Global Search Modal -->
+  <div class="modal-backdrop" id="search-backdrop" hidden>
+    <div class="search-modal" role="dialog" aria-modal="true" aria-label="サイト内検索">
+      <div class="search-modal-head">
+        <input
+          type="search"
+          class="search-modal-input"
+          id="global-search-input"
+          placeholder="章・公式・用語を検索（例: 共振、オペアンプ、PID、マクスウェル）..."
+        />
+        <button type="button" class="btn btn-secondary btn-xs" id="search-close-btn">ESC</button>
+      </div>
+      <div class="search-results" id="global-search-results"></div>
+    </div>
+  </div>
+
+  <script src="./data.js"></script>
+  <script src="./simulators.js"></script>
+  <script src="./counter.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
