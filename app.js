@@ -499,6 +499,385 @@
   }
 
   /* ------------------------------------------------------------------------
+     5.5 Video Lecture Theater (24 Videos) & Inline Chapter Video Strips
+     ------------------------------------------------------------------------ */
+  const WATCHED_KEY = "ee_atlas_watched_videos_v1";
+
+  function loadWatchedSet() {
+    try {
+      const raw = window.localStorage.getItem(WATCHED_KEY);
+      if (raw) {
+        const arr = JSON.parse(raw);
+        if (Array.isArray(arr)) return new Set(arr);
+      }
+    } catch (_) {}
+    return new Set();
+  }
+
+  function saveWatchedSet(set) {
+    try {
+      window.localStorage.setItem(WATCHED_KEY, JSON.stringify(Array.from(set)));
+    } catch (_) {}
+  }
+
+  function pauseAllOtherVideos(exceptVideo) {
+    $$("video").forEach((v) => {
+      if (v !== exceptVideo && !v.paused) {
+        try {
+          v.pause();
+        } catch (_) {}
+      }
+    });
+  }
+
+  function initVideoTheater() {
+    const videos = DATA.VIDEOS || [];
+    const mainVideo = $("#theater-video");
+    const playlistEl = $("#theater-playlist");
+    const galleryEl = $("#video-gallery-grid");
+    const filterBar = $("#video-filter-bar");
+    if (!videos.length || !mainVideo || !playlistEl || !galleryEl || !filterBar) return;
+
+    const endOverlay = $("#theater-end-overlay");
+    const replayBtn = $("#theater-replay-btn");
+    const endNextBtn = $("#theater-end-next-btn");
+    const prevBtn = $("#theater-prev-btn");
+    const nextBtn = $("#theater-next-btn");
+    const speedSelect = $("#theater-speed-select");
+    const autoNextCb = $("#theater-autonext");
+    const watchedStatEl = $("#video-watched-stat");
+
+    const watched = loadWatchedSet();
+    let activeChapter = 0; // 0 = all
+    let currentIdx = 0;
+    let autoTimer = 0;
+
+    function clearAutoTimer() {
+      if (autoTimer) {
+        window.clearInterval(autoTimer);
+        autoTimer = 0;
+      }
+    }
+
+    function updateWatchedLabel() {
+      if (watchedStatEl) {
+        watchedStatEl.textContent = `視聴済み ${watched.size} / ${videos.length} 本`;
+      }
+    }
+
+    function selectVideo(idx, autoplay) {
+      clearAutoTimer();
+      currentIdx = (idx + videos.length) % videos.length;
+      const v = videos[currentIdx];
+
+      if (endOverlay) endOverlay.hidden = true;
+      if (endNextBtn) endNextBtn.textContent = "次の動画へ →";
+
+      mainVideo.poster = v.poster;
+      if (mainVideo.getAttribute("data-vid") !== v.id) {
+        mainVideo.setAttribute("data-vid", v.id);
+        mainVideo.src = v.src;
+        mainVideo.load();
+      }
+      mainVideo.playbackRate = Number(speedSelect?.value || 1);
+
+      $("#theater-ep-badge").textContent = `#${v.num} · ${v.chapterName}`;
+      $("#theater-title").textContent = v.title;
+      $("#theater-formula").textContent = v.formula;
+      $("#theater-summary").textContent = v.summary;
+      const chapterLink = $("#theater-chapter-link");
+      if (chapterLink) {
+        chapterLink.href = `#${v.chapterId}`;
+        chapterLink.textContent = `${v.chapterName}の本文・実験室へ →`;
+      }
+
+      renderPlaylist();
+      renderGallery();
+
+      if (autoplay) {
+        pauseAllOtherVideos(mainVideo);
+        const p = mainVideo.play();
+        if (p && typeof p.catch === "function") p.catch(() => {});
+      }
+    }
+
+    function renderPlaylist() {
+      const list = activeChapter === 0 ? videos : videos.filter((v) => v.chapter === activeChapter);
+      playlistEl.innerHTML = list
+        .map((v) => {
+          const globalIdx = videos.indexOf(v);
+          const isActive = globalIdx === currentIdx;
+          const isWatched = watched.has(v.id);
+          return `
+            <button type="button" class="playlist-item${isActive ? " is-active" : ""}" data-vidx="${globalIdx}">
+              <span class="playlist-thumb-wrap">
+                <img src="${escapeHtml(v.poster)}" alt="" loading="lazy" decoding="async" />
+                <span class="playlist-dur">${escapeHtml(v.duration)}</span>
+              </span>
+              <span class="playlist-item-meta">
+                <span class="playlist-item-num">
+                  <span>#${escapeHtml(v.num)}</span>
+                  ${isWatched ? '<span class="playlist-watched-tag">済</span>' : ""}
+                </span>
+                <span class="playlist-item-title">${escapeHtml(v.title)}</span>
+              </span>
+            </button>`;
+        })
+        .join("");
+
+      $$("[data-vidx]", playlistEl).forEach((btn) => {
+        btn.addEventListener("click", () => selectVideo(Number(btn.dataset.vidx), true));
+      });
+    }
+
+    function renderGallery() {
+      const list = activeChapter === 0 ? videos : videos.filter((v) => v.chapter === activeChapter);
+      galleryEl.innerHTML = list
+        .map((v) => {
+          const globalIdx = videos.indexOf(v);
+          const isActive = globalIdx === currentIdx;
+          const isWatched = watched.has(v.id);
+          return `
+            <button type="button" class="video-card${isActive ? " is-active" : ""}" data-gidx="${globalIdx}">
+              <div class="video-card-thumb">
+                <img src="${escapeHtml(v.poster)}" alt="${escapeHtml(v.title)}" loading="lazy" decoding="async" />
+                <span class="video-card-badge-tl">#${escapeHtml(v.num)} · ${escapeHtml(v.chapterName)}</span>
+                <span class="playlist-dur">${escapeHtml(v.duration)}${isWatched ? " · 済" : ""}</span>
+              </div>
+              <div class="video-card-body">
+                <h4 class="video-card-title">${escapeHtml(v.title)}</h4>
+                <span class="video-card-formula">${escapeHtml(v.formula)}</span>
+              </div>
+            </button>`;
+        })
+        .join("");
+
+      $$("[data-gidx]", galleryEl).forEach((btn) => {
+        btn.addEventListener("click", () => {
+          selectVideo(Number(btn.dataset.gidx), true);
+          document.getElementById("video-theater")?.scrollIntoView({ behavior: "smooth" });
+        });
+      });
+    }
+
+    // Chapter filter buttons
+    const filterItems = [
+      { ch: 0, label: `すべて (${videos.length}本)` },
+      { ch: 1, label: "第1章 電磁気 (4)" },
+      { ch: 2, label: "第2章 直流・過渡 (4)" },
+      { ch: 3, label: "第3章 交流・共振 (4)" },
+      { ch: 4, label: "第4章 半導体・回路 (4)" },
+      { ch: 5, label: "第5章 デジタル論理 (4)" },
+      { ch: 6, label: "第6章 信号・制御 (4)" }
+    ];
+    filterBar.innerHTML = filterItems
+      .map(
+        (f) =>
+          `<button type="button" class="preset-btn${f.ch === 0 ? " is-active" : ""}" data-vch="${f.ch}">${escapeHtml(f.label)}</button>`
+      )
+      .join("");
+
+    $$("[data-vch]", filterBar).forEach((btn) => {
+      btn.addEventListener("click", () => {
+        activeChapter = Number(btn.dataset.vch);
+        $$("[data-vch]", filterBar).forEach((b) => b.classList.toggle("is-active", b === btn));
+        renderPlaylist();
+        renderGallery();
+      });
+    });
+
+    mainVideo.addEventListener("play", () => {
+      clearAutoTimer();
+      pauseAllOtherVideos(mainVideo);
+      if (endOverlay) endOverlay.hidden = true;
+    });
+
+    mainVideo.addEventListener("ended", () => {
+      const v = videos[currentIdx];
+      watched.add(v.id);
+      saveWatchedSet(watched);
+      updateWatchedLabel();
+      renderPlaylist();
+      renderGallery();
+      if (endOverlay) endOverlay.hidden = false;
+
+      if (autoNextCb?.checked) {
+        let secs = 4;
+        if (endNextBtn) endNextBtn.textContent = `次の動画へ (${secs}秒後)`;
+        clearAutoTimer();
+        autoTimer = window.setInterval(() => {
+          secs -= 1;
+          if (secs <= 0) {
+            clearAutoTimer();
+            selectVideo(currentIdx + 1, true);
+          } else if (endNextBtn) {
+            endNextBtn.textContent = `次の動画へ (${secs}秒後)`;
+          }
+        }, 1000);
+      }
+    });
+
+    replayBtn?.addEventListener("click", () => {
+      clearAutoTimer();
+      if (endOverlay) endOverlay.hidden = true;
+      mainVideo.currentTime = 0;
+      const p = mainVideo.play();
+      if (p && typeof p.catch === "function") p.catch(() => {});
+    });
+
+    endNextBtn?.addEventListener("click", () => selectVideo(currentIdx + 1, true));
+    prevBtn?.addEventListener("click", () => selectVideo(currentIdx - 1, true));
+    nextBtn?.addEventListener("click", () => selectVideo(currentIdx + 1, true));
+    speedSelect?.addEventListener("change", () => {
+      mainVideo.playbackRate = Number(speedSelect.value || 1);
+    });
+
+    window.__playTheaterVideo = (videoId) => {
+      const idx = videos.findIndex((x) => x.id === videoId);
+      if (idx >= 0) {
+        activeChapter = 0;
+        $$("[data-vch]", filterBar).forEach((b) => b.classList.toggle("is-active", b.dataset.vch === "0"));
+        selectVideo(idx, true);
+        document.getElementById("video-theater")?.scrollIntoView({ behavior: "smooth" });
+      }
+    };
+
+    window.__markVideoWatched = (videoId) => {
+      watched.add(videoId);
+      saveWatchedSet(watched);
+      updateWatchedLabel();
+      renderPlaylist();
+      renderGallery();
+    };
+
+    updateWatchedLabel();
+    selectVideo(0, false);
+  }
+
+  function initChapterVideoStrips() {
+    const videos = DATA.VIDEOS || [];
+    if (!videos.length) return;
+
+    $$("[data-chapter-videos]").forEach((host) => {
+      const ch = Number(host.dataset.chapterVideos);
+      const list = videos.filter((v) => v.chapter === ch);
+      if (!list.length) return;
+
+      let activeIdx = -1;
+
+      host.className = "chapter-video-strip";
+      host.innerHTML = `
+        <div class="chapter-video-strip-head">
+          <div>
+            <h3>この章のアニメーション解説動画（全${list.length}本・末尾PR付き）</h3>
+            <p>カードをクリックするとこの場で再生できます。各動画の末尾には HisatorNotebook のご案内を収録しています。</p>
+          </div>
+          <a class="btn btn-secondary btn-xs" href="#video-theater">全24本シアターで見る →</a>
+        </div>
+        <div class="chapter-inline-player" hidden>
+          <div class="chapter-inline-player-bar">
+            <strong class="js-inline-title"></strong>
+            <div style="display:flex; gap:6px; align-items:center;">
+              <button type="button" class="btn btn-secondary btn-xs js-inline-next">次の動画 →</button>
+              <button type="button" class="btn btn-secondary btn-xs js-inline-close">閉じる</button>
+            </div>
+          </div>
+          <div class="chapter-inline-video-wrap">
+            <video controls playsinline preload="none" class="js-inline-video"></video>
+            <div class="video-end-overlay js-inline-end" hidden>
+              <div class="video-end-card">
+                <div class="video-end-ad-row">
+                  <img class="video-end-ad-icon" src="./assets/hisator-logo.png" width="64" height="64" alt="HisatorNotebook アイコン" />
+                  <div class="video-end-ad-text">
+                    <span class="sponsor-pr-badge">PR · 広告</span>
+                    <h4>HisatorNotebook</h4>
+                    <p>電気電子工学のノート・PDF・動画・AI学習をひとつに。Windows / Android 対応。</p>
+                  </div>
+                </div>
+                <div class="video-end-actions">
+                  <a class="btn btn-primary btn-xs" href="https://hisator-notebook.com/" target="_blank" rel="sponsored noopener noreferrer">hisator-notebook.com を見る ↗</a>
+                  <div style="display:flex; gap:6px;">
+                    <button type="button" class="btn btn-secondary btn-xs js-inline-replay">もう一度見る</button>
+                    <button type="button" class="btn btn-teal btn-xs js-inline-end-next">次の動画へ →</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="video-gallery-grid js-strip-grid">
+          ${list
+            .map(
+              (v, i) => `
+            <button type="button" class="video-card" data-cidx="${i}">
+              <div class="video-card-thumb">
+                <img src="${escapeHtml(v.poster)}" alt="${escapeHtml(v.title)}" loading="lazy" decoding="async" />
+                <span class="video-card-badge-tl">VIDEO #${escapeHtml(v.num)}</span>
+                <span class="playlist-dur">${escapeHtml(v.duration)}</span>
+              </div>
+              <div class="video-card-body">
+                <h4 class="video-card-title">${escapeHtml(v.title)}</h4>
+                <span class="video-card-formula">${escapeHtml(v.formula)}</span>
+              </div>
+            </button>`
+            )
+            .join("")}
+        </div>
+      `;
+
+      const playerBox = $(".chapter-inline-player", host);
+      const vidEl = $(".js-inline-video", host);
+      const titleEl = $(".js-inline-title", host);
+      const endEl = $(".js-inline-end", host);
+
+      function openInline(i) {
+        activeIdx = (i + list.length) % list.length;
+        const item = list[activeIdx];
+        playerBox.hidden = false;
+        endEl.hidden = true;
+        titleEl.textContent = `#${item.num} ${item.title}`;
+        vidEl.poster = item.poster;
+        vidEl.src = item.src;
+        vidEl.load();
+        pauseAllOtherVideos(vidEl);
+        const p = vidEl.play();
+        if (p && typeof p.catch === "function") p.catch(() => {});
+        $$("[data-cidx]", host).forEach((b) => b.classList.toggle("is-active", Number(b.dataset.cidx) === activeIdx));
+      }
+
+      $$("[data-cidx]", host).forEach((btn) => {
+        btn.addEventListener("click", () => openInline(Number(btn.dataset.cidx)));
+      });
+
+      vidEl.addEventListener("play", () => {
+        pauseAllOtherVideos(vidEl);
+        endEl.hidden = true;
+      });
+
+      vidEl.addEventListener("ended", () => {
+        if (activeIdx >= 0 && window.__markVideoWatched) {
+          window.__markVideoWatched(list[activeIdx].id);
+        }
+        endEl.hidden = false;
+      });
+
+      $(".js-inline-close", host)?.addEventListener("click", () => {
+        vidEl.pause();
+        playerBox.hidden = true;
+        $$("[data-cidx]", host).forEach((b) => b.classList.remove("is-active"));
+      });
+      $(".js-inline-next", host)?.addEventListener("click", () => openInline(activeIdx + 1));
+      $(".js-inline-end-next", host)?.addEventListener("click", () => openInline(activeIdx + 1));
+      $(".js-inline-replay", host)?.addEventListener("click", () => {
+        endEl.hidden = true;
+        vidEl.currentTime = 0;
+        const p = vidEl.play();
+        if (p && typeof p.catch === "function") p.catch(() => {});
+      });
+    });
+  }
+
+  /* ------------------------------------------------------------------------
      6. Global Search Modal (Ctrl+K / Cmd+K / '/')
      ------------------------------------------------------------------------ */
   function initGlobalSearch() {
@@ -511,6 +890,12 @@
 
     const index = [
       ...DATA.SECTIONS.map((s) => ({ type: "章", title: s.title, desc: s.desc, action: () => (location.hash = `#${s.id}`) })),
+      ...(DATA.VIDEOS || []).map((v) => ({
+        type: "動画",
+        title: `#${v.num} ${v.title}`,
+        desc: `${v.chapterName} · ${v.summary}`,
+        action: () => window.__playTheaterVideo && window.__playTheaterVideo(v.id)
+      })),
       ...DATA.FORMULAS.map((f) => ({
         type: "公式",
         title: `${f.name} — ${f.eq}`,
@@ -604,6 +989,8 @@
     if (SIMS && typeof SIMS.initAll === "function") {
       SIMS.initAll();
     }
+    initVideoTheater();
+    initChapterVideoStrips();
     initResistorTool();
     initDbConverter();
     initFormulaSheet();

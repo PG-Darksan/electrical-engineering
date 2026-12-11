@@ -64,14 +64,15 @@
       </a>
 
       <nav class="main-nav" aria-label="章ナビゲーション">
+        <a class="nav-link" href="#video-theater">動画24本</a>
         <a class="nav-link" href="#electromagnetism">電磁気</a>
         <a class="nav-link" href="#dc-circuits">直流</a>
-        <a class="nav-link" href="#ac-circuits">交流・共振</a>
+        <a class="nav-link" href="#ac-circuits">交流</a>
         <a class="nav-link" href="#semiconductors">半導体</a>
         <a class="nav-link" href="#digital-logic">デジタル</a>
-        <a class="nav-link" href="#signals-control">信号・制御</a>
+        <a class="nav-link" href="#signals-control">信号制御</a>
         <a class="nav-link" href="#workbench">ツール</a>
-        <a class="nav-link" href="#quiz-glossary">クイズ・辞書</a>
+        <a class="nav-link" href="#quiz-glossary">クイズ</a>
       </nav>
 
       <div class="header-actions">
@@ -102,6 +103,7 @@
 
     <div class="mobile-drawer" id="mobile-drawer">
       <div class="container mobile-drawer-grid">
+        <a class="nav-link" href="#video-theater">▶ 解説動画シアター（全24本）</a>
         <a class="nav-link" href="#electromagnetism">01. 電磁気学</a>
         <a class="nav-link" href="#dc-circuits">02. 直流回路・過渡</a>
         <a class="nav-link" href="#ac-circuits">03. 交流・RLC共振</a>
@@ -123,17 +125,17 @@
           <h1 class="hero-title">電気電子工学を、動く回路と波形で直感から理解する。</h1>
           <p class="hero-lead">
             電子の流れ、電界・磁界、交流インピーダンス、半導体デバイス、デジタル論理、フーリエ解析、PID制御を扱う。
-            高校物理から大学工学部・電験／技術系資格の土台までを、ブラウザ上で操作できる実験室とともに整理した。
+            高校物理から大学工学部・電験／技術系資格の土台までを、<strong>全24本の解説動画</strong>とブラウザ上で操作できる実験室で整理した。
           </p>
           <div class="hero-cta-row">
-            <a class="btn btn-primary" href="#electromagnetism">第1章：電磁気学から学ぶ</a>
-            <a class="btn btn-secondary" href="#ac-circuits">RLC共振ラボを触る</a>
+            <a class="btn btn-primary" href="#video-theater">▶ 解説動画（全24本）を見る</a>
+            <a class="btn btn-secondary" href="#electromagnetism">第1章から学ぶ</a>
             <a class="btn btn-secondary" href="#quiz-glossary">理解度クイズ（16問）</a>
           </div>
           <div class="hero-metrics">
             <div>
-              <span class="hero-metric-val">8章</span>
-              <span class="hero-metric-label">体系カリキュラム</span>
+              <span class="hero-metric-val">24本</span>
+              <span class="hero-metric-label">アニメーション動画</span>
             </div>
             <div>
               <span class="hero-metric-val">7種</span>
@@ -258,6 +260,150 @@
     </section>
 
     <!-- ====================================================================
+         VIDEO LECTURE THEATER: 24 Animated Explainer Videos (with HisatorNotebook End-Card PR)
+         ==================================================================== -->
+    <section class="chapter alt-band" id="video-theater">
+      <div class="container">
+        <header class="chapter-header">
+          <p class="chapter-eyebrow">VIDEO LECTURE LIBRARY · 24 ANIMATED LESSONS</p>
+          <h2 class="chapter-title">動画講義シアター（全24本）：電磁気から制御まで動く図解で一気に理解</h2>
+          <p class="chapter-intro">
+            全6章 × 各4本＝合計24本のオリジナル・アニメーション解説動画を収録。すべての動画の末尾には、学習ノート整理に役立つ HisatorNotebook のご案内（アイコン＋テキスト）を掲載しています。
+          </p>
+        </header>
+
+        <div class="video-theater-shell">
+          <div class="video-theater-grid">
+            <!-- Left: Cinema Video Stage -->
+            <div class="video-stage-col">
+              <div class="video-player-box">
+                <video
+                  id="theater-video"
+                  controls
+                  playsinline
+                  preload="metadata"
+                  poster="./videos/posters/01_coulomb_efield.jpg"
+                  aria-label="電気電子工学アニメーション解説動画プレイヤー"
+                ></video>
+
+                <!-- End-of-Video HisatorNotebook Ad Overlay (Strictly Icon + Text ONLY) -->
+                <div class="video-end-overlay" id="theater-end-overlay" hidden>
+                  <div class="video-end-card">
+                    <div class="video-end-ad-row">
+                      <img
+                        class="video-end-ad-icon"
+                        src="./assets/hisator-logo.png"
+                        width="64"
+                        height="64"
+                        alt="HisatorNotebook 公式アイコン"
+                      />
+                      <div class="video-end-ad-text">
+                        <span class="sponsor-pr-badge">PR · 広告</span>
+                        <h4>HisatorNotebook</h4>
+                        <p>電気電子工学のノート・PDF・動画・AI学習をひとつに。Windows / Android 対応のオールインワン・ワークスペース。</p>
+                      </div>
+                    </div>
+                    <div class="video-end-actions">
+                      <a
+                        class="btn btn-primary btn-xs"
+                        id="theater-end-ad-cta"
+                        href="https://hisator-notebook.com/"
+                        target="_blank"
+                        rel="sponsored noopener noreferrer"
+                      >
+                        hisator-notebook.com を見る ↗
+                      </a>
+                      <div style="display:flex; gap:6px;">
+                        <button type="button" class="btn btn-secondary btn-xs" id="theater-replay-btn">もう一度見る</button>
+                        <button type="button" class="btn btn-teal btn-xs" id="theater-end-next-btn">次の動画へ →</button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="video-meta-bar">
+                <div class="video-meta-top">
+                  <div>
+                    <span class="concept-code" id="theater-ep-badge">#01 · 第1章 電磁気学</span>
+                    <h3 class="video-meta-title" id="theater-title">クーロンの法則と電界・等電位面</h3>
+                  </div>
+                  <div class="formula-pill teal" style="padding:5px 10px; font-size:0.78rem;" id="theater-formula">
+                    F = k · q₁q₂ / r² , E = −∇V
+                  </div>
+                </div>
+                <p class="video-meta-desc" id="theater-summary">
+                  電荷間の距離変化による 1/r² クーロン力と、電気力線・等電位面の直交関係をアニメーション解説。
+                </p>
+
+                <div class="video-controls-row">
+                  <div style="display:flex; flex-wrap:wrap; gap:6px; align-items:center;">
+                    <button type="button" class="btn btn-secondary btn-xs" id="theater-prev-btn">← 前の動画</button>
+                    <button type="button" class="btn btn-primary btn-xs" id="theater-next-btn">次の動画 →</button>
+                    <a class="btn btn-secondary btn-xs" id="theater-chapter-link" href="#electromagnetism">第1章の本文・実験室へ →</a>
+                  </div>
+                  <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center; font-size:0.8rem;">
+                    <label style="display:inline-flex; align-items:center; gap:5px; cursor:pointer; color:var(--text-secondary);">
+                      <input type="checkbox" id="theater-autonext" checked />
+                      <span>連続再生</span>
+                    </label>
+                    <label style="display:inline-flex; align-items:center; gap:5px; color:var(--text-secondary);">
+                      <span>速度</span>
+                      <select class="field-select" id="theater-speed-select" style="width:auto; padding:3px 7px; font-size:0.78rem;">
+                        <option value="0.75">0.75x</option>
+                        <option value="1" selected>1.0x</option>
+                        <option value="1.25">1.25x</option>
+                        <option value="1.5">1.5x</option>
+                      </select>
+                    </label>
+                  </div>
+                </div>
+
+                <!-- Compact Icon + Text-Only Sponsor Footstrip under player -->
+                <div class="video-ad-footstrip">
+                  <div class="video-ad-footstrip-left">
+                    <img
+                      class="video-ad-footstrip-icon"
+                      src="./assets/hisator-logo.png"
+                      width="30"
+                      height="30"
+                      alt="HisatorNotebook"
+                    />
+                    <div class="video-ad-footstrip-copy">
+                      <span class="sponsor-pr-badge" style="margin-right:6px;">PR · 広告</span>
+                      <strong>HisatorNotebook</strong> — 全動画の末尾でも紹介中。ノート・PDF・動画・AI学習をひとつに。
+                    </div>
+                  </div>
+                  <a
+                    class="btn btn-secondary btn-xs"
+                    href="https://hisator-notebook.com/"
+                    target="_blank"
+                    rel="sponsored noopener noreferrer"
+                  >
+                    公式サイト ↗
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right: Playlist Sidebar -->
+            <aside class="video-playlist-col" aria-label="動画プレイリスト">
+              <div class="video-playlist-head">
+                <strong style="font-size:0.88rem;">プレイリスト（全24本）</strong>
+                <span class="mono" style="font-size:0.75rem; color:var(--teal); font-weight:600;" id="video-watched-stat">視聴済み 0 / 24 本</span>
+              </div>
+              <div class="video-playlist-list" id="theater-playlist"></div>
+            </aside>
+          </div>
+        </div>
+
+        <!-- Chapter Filter + All 24 Videos Visual Grid -->
+        <div class="formula-filter-bar" id="video-filter-bar"></div>
+        <div class="video-gallery-grid" id="video-gallery-grid"></div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
          CHAPTER 1: Electromagnetism & Foundations
          ==================================================================== -->
     <section class="chapter" id="electromagnetism">
@@ -342,6 +488,9 @@
             </tbody>
           </table>
         </div>
+
+        <!-- Chapter 1 Videos (4 animated lessons with HisatorNotebook end-card PR) -->
+        <div data-chapter-videos="1"></div>
 
         <!-- Interactive Simulator 1: Electric Field Sandbox -->
         <div class="lab-panel">
@@ -455,6 +604,9 @@
             <div class="formula-pill">v_C(t) = E(1 − e^(−t/RC))</div>
           </article>
         </div>
+
+        <!-- Chapter 2 Videos (4 animated lessons with HisatorNotebook end-card PR) -->
+        <div data-chapter-videos="2"></div>
 
         <!-- Interactive Simulator 2: DC & RC Transient Workbench -->
         <div class="lab-panel">
@@ -653,6 +805,9 @@
           </article>
         </div>
 
+        <!-- Chapter 3 Videos (4 animated lessons with HisatorNotebook end-card PR) -->
+        <div data-chapter-videos="3"></div>
+
         <!-- Interactive Simulator 3: RLC Resonance + Phasor + Bode -->
         <div class="lab-panel">
           <div class="lab-header">
@@ -829,6 +984,9 @@
             </tbody>
           </table>
         </div>
+
+        <!-- Chapter 4 Videos (4 animated lessons with HisatorNotebook end-card PR) -->
+        <div data-chapter-videos="4"></div>
 
         <!-- Interactive Simulator 4: Diode Rectifier & Op-Amp Lab -->
         <div class="lab-panel">
@@ -1011,6 +1169,9 @@
           </article>
         </div>
 
+        <!-- Chapter 5 Videos (4 animated lessons with HisatorNotebook end-card PR) -->
+        <div data-chapter-videos="5"></div>
+
         <!-- Interactive Simulator 5: Logic Gate Explorer & 4-Bit Adder -->
         <div class="lab-panel">
           <div class="lab-header">
@@ -1173,6 +1334,9 @@
             <div class="formula-pill cobalt">P = √3 V_L I_L cosφ ｜ C = B log₂(1+S/N)</div>
           </article>
         </div>
+
+        <!-- Chapter 6 Videos (4 animated lessons with HisatorNotebook end-card PR) -->
+        <div data-chapter-videos="6"></div>
 
         <!-- Interactive Simulator 6: Fourier & PID Lab -->
         <div class="lab-panel">

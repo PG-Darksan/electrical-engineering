@@ -5,6 +5,7 @@
 
 window.EE_ATLAS_DATA = {
   SECTIONS: [
+    { id: "video-theater", title: "動画講義シアター（全24本）", desc: "全6章×4本＝24本の動く物理・回路アニメーション解説動画（末尾HisatorNotebook PR付き）" },
     { id: "electromagnetism", title: "第1章：電気の基礎と電磁気学", desc: "クーロンの法則・オームの法則・電磁誘導・マクスウェル方程式・2D電界シミュレーター" },
     { id: "dc-circuits", title: "第2章：直流回路と過渡応答", desc: "キルヒホッフの法則・分圧分流・テブナンの定理・RC時定数シミュレーター" },
     { id: "ac-circuits", title: "第3章：交流回路・フェーザ法・RLC共振", desc: "実効値・複素インピーダンス・力率・RLC直列共振・フェーザ図＆ボード線図" },
@@ -13,6 +14,44 @@ window.EE_ATLAS_DATA = {
     { id: "signals-control", title: "第6章：信号処理・PID制御・電力＆通信", desc: "フーリエ級数・周波数スペクトル・PIDステップ応答・三相交流・シャノン容量" },
     { id: "workbench", title: "第7章：エンジニアリング計算ツール＆公式集", desc: "抵抗カラーコード計算機・SI接頭辞＆dB/dBm換算・主要公式チートシート" },
     { id: "quiz-glossary", title: "第8章：理解度チェッククイズ＆用語辞書", desc: "全16問の4択演習クイズと42語の電気電子工学用語辞典" }
+  ],
+
+  VIDEOS: [
+    // Chapter 1: 電磁気学
+    { id: "01_coulomb_efield", num: "01", chapter: 1, chapterId: "electromagnetism", chapterName: "第1章 電磁気学", title: "クーロンの法則と電界・等電位面", formula: "F = k · q₁q₂ / r² , E = −∇V", duration: "0:20", summary: "電荷間の距離変化による 1/r² クーロン力と、電気力線・等電位面の直交関係をアニメーション解説。", src: "./videos/01_coulomb_efield.mp4", poster: "./videos/posters/01_coulomb_efield.jpg" },
+    { id: "02_ohm_joule", num: "02", chapter: 1, chapterId: "electromagnetism", chapterName: "第1章 電磁気学", title: "オームの法則とジュール熱 (P = I²R)", formula: "V = R · I , P = V·I = I²R", duration: "0:20", summary: "自由電子のドリフト速度と原子格子衝突による発熱が電流の2乗で急増する仕組みを可視化。", src: "./videos/02_ohm_joule.mp4", poster: "./videos/posters/02_ohm_joule.jpg" },
+    { id: "03_faraday_induction", num: "03", chapter: 1, chapterId: "electromagnetism", chapterName: "第1章 電磁気学", title: "ファラデーの電磁誘導とレンツの法則", formula: "e = −N · (dΦ / dt) [V]", duration: "0:20", summary: "磁石の接近・離反による磁束変化率と誘導起電力波形のリアルタイム連動を解説。", src: "./videos/03_faraday_induction.mp4", poster: "./videos/posters/03_faraday_induction.jpg" },
+    { id: "04_maxwell_emwave", num: "04", chapter: 1, chapterId: "electromagnetism", chapterName: "第1章 電磁気学", title: "マクスウェル方程式と電磁波の伝播", formula: "∇×E = −∂B/∂t , c = 1/√(ε₀μ₀)", duration: "0:20", summary: "互いに直交する電界 E と磁界 B が連鎖しながら光速 c で空間を進む電磁波の立体可視化。", src: "./videos/04_maxwell_emwave.mp4", poster: "./videos/posters/04_maxwell_emwave.jpg" },
+
+    // Chapter 2: 直流回路
+    { id: "05_kirchhoff_laws", num: "05", chapter: 2, chapterId: "dc-circuits", chapterName: "第2章 直流・過渡", title: "キルヒホッフの法則 (KCL / KVL)", formula: "ΣI_in = ΣI_out , ΣV_loop = 0", duration: "0:20", summary: "節点での電流保存と閉ループ一周の電位高低差プロファイルを左右連動で理解。", src: "./videos/05_kirchhoff_laws.mp4", poster: "./videos/posters/05_kirchhoff_laws.jpg" },
+    { id: "06_series_parallel", num: "06", chapter: 2, chapterId: "dc-circuits", chapterName: "第2章 直流・過渡", title: "直列・並列回路と分圧・分流の法則", formula: "R_s = R₁+R₂ , R_p = R₁R₂/(R₁+R₂)", duration: "0:20", summary: "直列の分圧比と並列の分流比・和分の積を動く電流粒子アニメーションで対比。", src: "./videos/06_series_parallel.mp4", poster: "./videos/posters/06_series_parallel.jpg" },
+    { id: "07_thevenin_matching", num: "07", chapter: 2, chapterId: "dc-circuits", chapterName: "第2章 直流・過渡", title: "テブナンの定理と最大電力供給", formula: "P_L max ⇔ R_L = R_th (効率50%)", duration: "0:20", summary: "等価回路縮約と、負荷抵抗 R_L = R_th で出力電力がピークを迎える整合条件を解説。", src: "./videos/07_thevenin_matching.mp4", poster: "./videos/posters/07_thevenin_matching.jpg" },
+    { id: "08_rc_transient", num: "08", chapter: 2, chapterId: "dc-circuits", chapterName: "第2章 直流・過渡", title: "RC過渡現象と時定数 τ = RC", formula: "v_C(t) = E(1 − e^(−t/τ)) , τ = RC", duration: "0:20", summary: "コンデンサ電圧が 1τ で 63.2%、5τ で 99.3% に充電され電流が減衰する過渡応答。", src: "./videos/08_rc_transient.mp4", poster: "./videos/posters/08_rc_transient.jpg" },
+
+    // Chapter 3: 交流・共振
+    { id: "09_ac_rms_power", num: "09", chapter: 3, chapterId: "ac-circuits", chapterName: "第3章 交流・共振", title: "なぜ交流？実効値 (RMS) と高電圧送電", formula: "V_rms = V_m / √2 , P_loss = I²R", duration: "0:20", summary: "100V実効値 vs 141.4V最大値と、10倍昇圧で送電損失 I²R が 1/100 になる理由を可視化。", src: "./videos/09_ac_rms_power.mp4", poster: "./videos/posters/09_ac_rms_power.jpg" },
+    { id: "10_phasor_impedance", num: "10", chapter: 3, chapterId: "ac-circuits", chapterName: "第3章 交流・共振", title: "フェーザ法と複素インピーダンス", formula: "Z_R = R , Z_L = jωL , Z_C = 1/(jωC)", duration: "0:20", summary: "回転ベクトルから正弦波が生まれる仕組みと、L(+90°)・C(−90°)の位相差を直感理解。", src: "./videos/10_phasor_impedance.mp4", poster: "./videos/posters/10_phasor_impedance.jpg" },
+    { id: "11_rlc_resonance", num: "11", chapter: 3, chapterId: "ac-circuits", chapterName: "第3章 交流・共振", title: "RLC直列共振と Q 値の鋭さ", formula: "f₀ = 1/(2π√(LC)) , |Z(f₀)| = R", duration: "0:20", summary: "周波数掃引で X_L と X_C が一致して打ち消し合い、共振電流が跳ね上がる現象を解説。", src: "./videos/11_rlc_resonance.mp4", poster: "./videos/posters/11_rlc_resonance.jpg" },
+    { id: "12_filters_bode", num: "12", chapter: 3, chapterId: "ac-circuits", chapterName: "第3章 交流・共振", title: "RCフィルタ (LPF / HPF) とボード線図", formula: "f_c = 1/(2πRC) (−3.01 dB 遮断点)", duration: "0:20", summary: "遮断周波数 f_c を境に高周波が減衰していくボード線図と出力波形を同時アニメーション。", src: "./videos/12_filters_bode.mp4", poster: "./videos/posters/12_filters_bode.jpg" },
+
+    // Chapter 4: 半導体・アナログ
+    { id: "13_pn_junction_diode", num: "13", chapter: 4, chapterId: "semiconductors", chapterName: "第4章 半導体・回路", title: "pn接合ダイオードと空乏層の仕組み", formula: "I = I_S(e^(V/nV_T) − 1) , V_F ≈ 0.7V", duration: "0:20", summary: "順バイアスで空乏層が縮みキャリアが流れ、逆バイアスで遮断される整流作用を可視化。", src: "./videos/13_pn_junction_diode.mp4", poster: "./videos/posters/13_pn_junction_diode.jpg" },
+    { id: "14_rectifier_smoothing", num: "14", chapter: 4, chapterId: "semiconductors", chapterName: "第4章 半導体・回路", title: "全波ブリッジ整流とコンデンサ平滑", formula: "AC 正弦波 → 全波脈流 → 平滑DC", duration: "0:20", summary: "交流正弦波が全波整流を経て平滑コンデンサで安定直流電源に変わる3ステップを解説。", src: "./videos/14_rectifier_smoothing.mp4", poster: "./videos/posters/14_rectifier_smoothing.jpg" },
+    { id: "15_mosfet_cmos", num: "15", chapter: 4, chapterId: "semiconductors", chapterName: "第4章 半導体・回路", title: "MOSFET のチャネル制御と CMOS 低消費電力", formula: "I_D = ½ μ C_ox (W/L) (V_GS − V_th)²", duration: "0:20", summary: "ゲート電圧で反転層チャネルが開閉する断面アニメーションと伝達特性カーブを連動表示。", src: "./videos/15_mosfet_cmos.mp4", poster: "./videos/posters/15_mosfet_cmos.jpg" },
+    { id: "16_opamp_feedback", num: "16", chapter: 4, chapterId: "semiconductors", chapterName: "第4章 半導体・回路", title: "オペアンプの負帰還と電源クリッピング", formula: "反転: A_v = −R_f / R_in (V₊ ≈ V₋)", duration: "0:20", summary: "バーチャルショートによる抵抗比増幅と、±Vcc 電源レール超過時のクリッピング歪みを解説。", src: "./videos/16_opamp_feedback.mp4", poster: "./videos/posters/16_opamp_feedback.jpg" },
+
+    // Chapter 5: デジタル論理
+    { id: "17_boolean_demorgan", num: "17", chapter: 5, chapterId: "digital-logic", chapterName: "第5章 デジタル論理", title: "ブール代数・ド・モルガンと万能NAND", formula: "(A · B)̄ = Ā + B̄ , NAND = 万能ゲート", duration: "0:20", summary: "NANDゲートとド・モルガン等価回路の全入力パターン一致をリアルタイム切替で実証。", src: "./videos/17_boolean_demorgan.mp4", poster: "./videos/posters/17_boolean_demorgan.jpg" },
+    { id: "18_binary_adder", num: "18", chapter: 5, chapterId: "digital-logic", chapterName: "第5章 デジタル論理", title: "全加算器と4ビット桁上がり伝播 (Ripple Carry)", formula: "S = A⊕B⊕C_in , C_out = AB + C_in(A⊕B)", duration: "0:20", summary: "0101(5)+0011(3)=1000(8) でキャリー信号が下位から上位へ波及する様子を可視化。", src: "./videos/18_binary_adder.mp4", poster: "./videos/posters/18_binary_adder.jpg" },
+    { id: "19_flipflop_clock", num: "19", chapter: 5, chapterId: "digital-logic", chapterName: "第5章 デジタル論理", title: "Dフリップフロップとクロック同期・分周", formula: "Q(t+1) = D(t) @ CLK ↑", duration: "0:20", summary: "クロック立ち上がりエッジでのみデータを取り込むタイミングチャートと1/2分周動作。", src: "./videos/19_flipflop_clock.mp4", poster: "./videos/posters/19_flipflop_clock.jpg" },
+    { id: "20_adc_sampling", num: "20", chapter: 5, chapterId: "digital-logic", chapterName: "第5章 デジタル論理", title: "ADC標本化定理 (f_s > 2f_max) とエイリアシング", formula: "f_s > 2 f_max , SQNR ≈ 6.02N + 1.76dB", duration: "0:20", summary: "標本化不足で偽の低周波波形が現れるエイリアシングと適正サンプリングを対比解説。", src: "./videos/20_adc_sampling.mp4", poster: "./videos/posters/20_adc_sampling.jpg" },
+
+    // Chapter 6: 信号・制御・電力通信
+    { id: "21_fourier_series", num: "21", chapter: 6, chapterId: "signals-control", chapterName: "第6章 信号・制御", title: "フーリエ級数展開とギブズ現象", formula: "f(t) = (4/π) Σ (1/n) sin(nωt)", duration: "0:20", summary: "奇数次正弦波を重ねるほど鋭い矩形波が浮かび上がる波形合成と周波数スペクトル。", src: "./videos/21_fourier_series.mp4", poster: "./videos/posters/21_fourier_series.jpg" },
+    { id: "22_pid_control", num: "22", chapter: 6, chapterId: "signals-control", chapterName: "第6章 信号・制御", title: "PIDフィードバック制御 (P・I・Dの役割)", formula: "u(t) = K_p e + K_i ∫e dt + K_d (de/dt)", duration: "0:20", summary: "P制御の定常偏差、PI制御のオーバーシュート、最適PIDによる高速安定収束を比較。", src: "./videos/22_pid_control.mp4", poster: "./videos/posters/22_pid_control.jpg" },
+    { id: "23_three_phase_motor", num: "23", chapter: 6, chapterId: "signals-control", chapterName: "第6章 信号・制御", title: "三相交流 (120°位相差) と回転磁界モーター", formula: "P = √3 · V_L · I_L · cosφ", duration: "0:20", summary: "U・V・W 三相正弦波の合成ベクトルが滑らかに回転しモーターを回す仕組みを可視化。", src: "./videos/23_three_phase_motor.mp4", poster: "./videos/posters/23_three_phase_motor.jpg" },
+    { id: "24_modulation_shannon", num: "24", chapter: 6, chapterId: "signals-control", chapterName: "第6章 信号・制御", title: "AM / FM / デジタル変調とシャノン限界", formula: "C = B · log₂(1 + S/N) [bps]", duration: "0:20", summary: "情報波を振幅 (AM) や周波数 (FM) に載せて送る変調波形とシャノン通信路容量。", src: "./videos/24_modulation_shannon.mp4", poster: "./videos/posters/24_modulation_shannon.jpg" }
   ],
 
   FORMULAS: [
