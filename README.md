@@ -2,7 +2,7 @@
 
 電磁気学・直流／交流回路・RLC共振・半導体デバイス・オペアンプ・デジタル論理・フーリエ解析・PIDフィードバック制御を、**動く物理／回路シミュレーター**と図解・数式・演習クイズ・用語辞書で直感的に学べる無料Web学習サイトです。
 
-- **公開URL（GitHub Pages）**: https://pg-darksan.github.io/electrical-engineering/
+- **公開URL（GitHub Pages）**: https://electrical-engineering.hisator-notebook.com/
 
 ## 主なコンテンツと機能
 
